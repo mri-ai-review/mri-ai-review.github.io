@@ -12,7 +12,7 @@
     :root{--bg:#06162a;--panel:#0b2340;--panel2:#0e2d4a;--line:#1c4f70;--cyan:#48d9e8;--teal:#12a6b8;--text:#f3fbff;--muted:#b6cddc;--warn:#fff4d6}
     *{box-sizing:border-box}
     html{scroll-behavior:smooth}
-    body{margin:0;font-family:"Assistant","Rubik",Arial,"Noto Sans Hebrew",sans-serif;background:var(--bg);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased}
+    body{margin:0;overflow-x:hidden;font-family:"Assistant","Rubik",Arial,"Noto Sans Hebrew",sans-serif;background:var(--bg);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased}
     a{color:var(--cyan)}
     .wrap{width:min(1120px,92%);margin:auto}
     .accent{color:var(--cyan)}
@@ -39,7 +39,7 @@
     .pricebox .num small{font-size:22px}
     .pricebox .what{color:#d9f3fa;font-size:16px;line-height:1.45}
     .hero-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-    .hero img{width:100%;border-radius:26px;border:1px solid #2f7e9b;box-shadow:0 26px 80px #000a;display:block}
+    .hero img{width:100%;border-radius:26px;border:1px solid #2f7e9b;box-shadow:0 26px 80px #000a;display:block;height:auto}
     .mini-note{font-size:13px;color:#8fb0c3;margin-top:14px}
     /* strip */
     .strip{border-top:1px solid #12385a;border-bottom:1px solid #12385a;background:#081e36}
@@ -69,7 +69,7 @@
     .samples{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
     .doc{background:#0b2340;border:1px solid var(--line);border-radius:20px;padding:14px;text-decoration:none;color:var(--text);display:flex;flex-direction:column;gap:12px;transition:transform .15s,border-color .15s}
     .doc:hover{transform:translateY(-3px);border-color:#3aa9c4}
-    .doc img{width:100%;border-radius:12px;background:#fff;display:block;aspect-ratio:774/1095;object-fit:cover;object-position:top}
+    .doc img{width:100%;border-radius:12px;background:#fff;display:block;height:auto;aspect-ratio:774/1095;object-fit:cover;object-position:top}
     .doc b{font-size:18px}
     .doc span{color:var(--muted);font-size:15px}
     .doc .open{color:var(--cyan);font-weight:800}
@@ -86,7 +86,7 @@
     .check input{width:auto;margin-top:6px}
     .form button{border:0;border-radius:12px;background:linear-gradient(135deg,#0a8ca1,#06687c);color:white;font:inherit;font-weight:800;font-size:19px;padding:15px;cursor:pointer}
     .form button:disabled{opacity:.6}
-    .hp{position:absolute;left:-9999px}
+    .hp{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;opacity:0}
     #formStatus{font-weight:700;color:#06687c;margin:0}
     /* faq */
     details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:10px 0}
