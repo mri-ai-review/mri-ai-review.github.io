@@ -3,75 +3,250 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="בחינה טכנולוגית נוספת של קבצי MRI באמצעות מספר כלי AI מתקדמים.">
-  <title>בחינת MRI באמצעות AI</title>
+  <meta name="description" content="בחינה נוספת של MRI באמצעות כמה ממודלי ה-AI המובילים בעולם, עם הצלבה ביניהם ודו״ח כתוב ומפורט. 499 ₪ כולל שליח לאיסוף והחזרה עד הבית.">
+  <meta property="og:title" content="בחינה נוספת של MRI באמצעות AI">
+  <meta property="og:description" content="כמה מודלי AI מובילים, הצלבה ביניהם ודו״ח כתוב ומפורט. 499 ₪ כולל שליח הלוך ושוב.">
+  <meta property="og:image" content="https://mri-ai-review.github.io/assets/hero-headline-v2.jpg">
+  <title>בחינה נוספת של MRI באמצעות AI · 499 ₪ כולל שליח</title>
   <style>
-    :root{--bg:#07182d;--panel:#0c2540;--line:#1c5273;--cyan:#48d9e8;--text:#f3fbff;--muted:#b9cfdd;--warn:#fff4d6}
-    *{box-sizing:border-box} body{margin:0;font-family:Arial,"Noto Sans Hebrew",sans-serif;background:radial-gradient(circle at 80% 0,#0c5266 0,#07182d 42%);color:var(--text);line-height:1.6}
-    .wrap{width:min(1080px,92%);margin:auto}.top{padding:24px 0;font-weight:800;letter-spacing:.2px}.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:42px;align-items:center;padding:34px 0 56px}
-    h1{font-size:clamp(34px,5.2vw,64px);line-height:1.08;margin:0 0 22px}.lead{font-size:clamp(18px,2vw,23px);color:var(--muted);margin:0 0 28px}.accent{color:var(--cyan)}
-    .price{display:inline-flex;align-items:baseline;gap:8px;background:#0a3149;border:1px solid #277091;border-radius:16px;padding:12px 18px;margin-bottom:24px}.price b{font-size:32px}.cta{display:inline-block;background:var(--cyan);color:#042335;text-decoration:none;font-weight:800;padding:14px 24px;border-radius:12px}
-    .hero img{width:100%;border-radius:24px;border:1px solid #3285a1;box-shadow:0 22px 70px #0008}.notice{background:var(--warn);color:#352600;border-radius:14px;padding:16px 18px;font-weight:700;margin:0 0 46px}
-    .section{padding:52px 0}.section h2{font-size:32px;margin:0 0 18px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:linear-gradient(145deg,#0e2d4a,#0a2139);border:1px solid var(--line);border-radius:18px;padding:22px}.card h3{margin:0 0 8px;color:var(--cyan)}
-    .formbox{display:grid;grid-template-columns:.8fr 1.2fr;gap:34px;background:#f6fbfd;color:#102536;border-radius:24px;padding:32px;margin-bottom:54px}.formbox h2{margin-top:0}.formbox p{color:#425866}.form{display:grid;gap:14px}.form label{font-weight:700}.form input,.form select{width:100%;font:inherit;padding:12px;border:1px solid #9bb1bf;border-radius:9px;background:white}.check{display:flex;gap:10px;align-items:flex-start;font-size:14px}.check input{width:auto;margin-top:6px}.form button{border:0;border-radius:10px;background:#08778b;color:white;font:inherit;font-weight:800;padding:14px;cursor:pointer}.hp{position:absolute;left:-9999px}
-    details{background:#0b2741;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0}summary{cursor:pointer;font-weight:800}.small{font-size:13px;color:var(--muted)} footer{border-top:1px solid var(--line);padding:28px 0 44px;color:var(--muted)}
-    @media(max-width:760px){.hero,.formbox{grid-template-columns:1fr}.hero img{order:-1}.grid{grid-template-columns:1fr}.hero{gap:24px;padding-top:10px}.section{padding:36px 0}}
+    :root{--bg:#06162a;--panel:#0b2340;--panel2:#0e2d4a;--line:#1c4f70;--cyan:#48d9e8;--teal:#12a6b8;--text:#f3fbff;--muted:#b6cddc;--warn:#fff4d6}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:"Assistant","Rubik",Arial,"Noto Sans Hebrew",sans-serif;background:var(--bg);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased}
+    a{color:var(--cyan)}
+    .wrap{width:min(1120px,92%);margin:auto}
+    .accent{color:var(--cyan)}
+    /* top bar */
+    .bar{position:sticky;top:0;z-index:20;background:rgba(6,22,42,.88);backdrop-filter:blur(8px);border-bottom:1px solid #12385a}
+    .bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0}
+    .brand{font-weight:800;font-size:18px;letter-spacing:.2px}
+    .bar .cta{padding:9px 16px;font-size:15px}
+    /* buttons */
+    .cta{display:inline-block;background:linear-gradient(135deg,#5ee6f2,#21b9cc);color:#032234;text-decoration:none;font-weight:800;padding:15px 28px;border-radius:14px;box-shadow:0 10px 30px #19c3d64d;transition:transform .15s,box-shadow .15s;font-size:18px;text-align:center}
+    .cta:hover{transform:translateY(-2px);box-shadow:0 14px 36px #19c3d670}
+    .cta.ghost{background:transparent;color:var(--cyan);border:1.5px solid #2a8aa5;box-shadow:none}
+    /* hero */
+    .hero-bg{background:radial-gradient(circle at 85% -10%,#0f5d73 0,#08223b 38%,var(--bg) 70%)}
+    .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center;padding:46px 0 54px}
+    .eyebrow{display:inline-block;background:#0b3550;border:1px solid #23708f;color:#a9eef6;border-radius:999px;padding:5px 14px;font-size:14px;font-weight:700;margin-bottom:16px}
+    h1{font-size:clamp(34px,5.4vw,62px);line-height:1.08;margin:0 0 18px;font-weight:800}
+    .lead{font-size:clamp(18px,2.1vw,22px);color:var(--muted);margin:0 0 22px}
+    .ticks{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:8px}
+    .ticks li{padding-right:30px;position:relative;font-size:17px}
+    .ticks li:before{content:"✓";position:absolute;right:0;top:0;width:22px;height:22px;border-radius:50%;background:#0f4c63;color:var(--cyan);font-weight:900;display:grid;place-items:center;font-size:13px;margin-top:3px}
+    .pricebox{display:flex;flex-wrap:wrap;align-items:center;gap:16px 22px;background:#0a2e47;border:1px solid #2a7898;border-radius:18px;padding:16px 20px;margin-bottom:22px}
+    .pricebox .num{font-size:44px;font-weight:900;line-height:1}
+    .pricebox .num small{font-size:22px}
+    .pricebox .what{color:#d9f3fa;font-size:16px;line-height:1.45}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+    .hero img{width:100%;border-radius:26px;border:1px solid #2f7e9b;box-shadow:0 26px 80px #000a;display:block}
+    .mini-note{font-size:13px;color:#8fb0c3;margin-top:14px}
+    /* strip */
+    .strip{border-top:1px solid #12385a;border-bottom:1px solid #12385a;background:#081e36}
+    .strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:18px 0;text-align:center}
+    .strip b{display:block;color:var(--cyan);font-size:17px}
+    .strip span{font-size:14px;color:var(--muted)}
+    /* sections */
+    .section{padding:64px 0}
+    .section h2{font-size:clamp(28px,3.6vw,40px);line-height:1.15;margin:0 0 10px}
+    .section .sub{color:var(--muted);font-size:18px;margin:0 0 30px;max-width:760px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:linear-gradient(150deg,var(--panel2),#091f37);border:1px solid var(--line);border-radius:20px;padding:24px}
+    .card .ic{width:44px;height:44px;border-radius:12px;background:#0f425a;display:grid;place-items:center;font-size:22px;margin-bottom:12px}
+    .card h3{margin:0 0 6px;color:#e9fbff;font-size:20px}
+    .card p{margin:0;color:var(--muted)}
+    .models{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 26px}
+    .models span{background:#0d3048;border:1px solid #2b7896;border-radius:999px;padding:6px 16px;font-weight:800;color:#dff8fc}
+    /* steps */
+    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
+    .step{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:26px 22px 22px}
+    .step:before{counter-increment:s;content:counter(s);position:absolute;top:-16px;right:20px;width:36px;height:36px;border-radius:50%;background:var(--cyan);color:#032234;font-weight:900;display:grid;place-items:center}
+    .step h3{margin:6px 0 6px;font-size:19px}
+    .step p{margin:0;color:var(--muted)}
+    .center{text-align:center;margin-top:34px}
+    /* sample */
+    .sample{background:linear-gradient(180deg,#081e36,#06162a)}
+    .samples{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .doc{background:#0b2340;border:1px solid var(--line);border-radius:20px;padding:14px;text-decoration:none;color:var(--text);display:flex;flex-direction:column;gap:12px;transition:transform .15s,border-color .15s}
+    .doc:hover{transform:translateY(-3px);border-color:#3aa9c4}
+    .doc img{width:100%;border-radius:12px;background:#fff;display:block;aspect-ratio:774/1095;object-fit:cover;object-position:top}
+    .doc b{font-size:18px}
+    .doc span{color:var(--muted);font-size:15px}
+    .doc .open{color:var(--cyan);font-weight:800}
+    .tag{display:inline-block;background:#3b2f06;color:#ffe08a;border:1px solid #7a6214;border-radius:8px;padding:3px 10px;font-size:13px;font-weight:700;margin-bottom:16px}
+    /* form */
+    .formbox{display:grid;grid-template-columns:.9fr 1.1fr;gap:34px;background:#f5fbfd;color:#102536;border-radius:26px;padding:34px;margin:10px 0 60px;box-shadow:0 24px 70px #0007}
+    .formbox h2{margin:0 0 10px;font-size:32px;color:#062a40}
+    .formbox p{color:#425866;margin:0 0 12px}
+    .formbox .p-price{background:#e3f5f9;border:1px solid #b6e1ea;border-radius:12px;padding:12px 14px;color:#0b3a4e}
+    .form{display:grid;gap:14px}
+    .form label{font-weight:700}
+    .form input{width:100%;font:inherit;padding:13px;border:1px solid #9bb1bf;border-radius:10px;background:white;margin-top:4px}
+    .check{display:flex;gap:10px;align-items:flex-start;font-size:14px;font-weight:400!important}
+    .check input{width:auto;margin-top:6px}
+    .form button{border:0;border-radius:12px;background:linear-gradient(135deg,#0a8ca1,#06687c);color:white;font:inherit;font-weight:800;font-size:19px;padding:15px;cursor:pointer}
+    .form button:disabled{opacity:.6}
+    .hp{position:absolute;left:-9999px}
+    #formStatus{font-weight:700;color:#06687c;margin:0}
+    /* faq */
+    details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:10px 0}
+    summary{cursor:pointer;font-weight:800;font-size:17px}
+    details p{color:var(--muted);margin:10px 0 0}
+    /* disclaimer */
+    .notice{background:#10263c;border:1px solid #2c4a63;border-right:4px solid #e2b33c;color:#d9e6ef;border-radius:12px;padding:14px 18px;font-size:15px;margin:0 0 8px}
+    .notice b{color:#ffe08a}
+    .small{font-size:13px;color:var(--muted)}
+    footer{border-top:1px solid var(--line);padding:26px 0 90px;color:var(--muted);font-size:14px}
+    .mobile-cta{display:none}
+    @media(max-width:900px){.steps{grid-template-columns:repeat(2,1fr)}.samples{grid-template-columns:1fr 1fr}.samples .doc:last-child{display:none}}
+    @media(max-width:760px){
+      .hero,.formbox{grid-template-columns:1fr}
+      .hero{gap:22px;padding:18px 0 40px}
+      .hero img{order:-1;border-radius:20px}
+      .grid,.steps{grid-template-columns:1fr}
+      .steps{gap:26px}
+      .strip .wrap{grid-template-columns:1fr 1fr}
+      .section{padding:46px 0}
+      .formbox{padding:22px;border-radius:20px}
+      .bar .cta{display:none}
+      .hero-actions .cta{width:100%}
+      .mobile-cta{display:block;position:fixed;bottom:0;left:0;right:0;z-index:30;padding:10px 4%;background:rgba(6,22,42,.94);border-top:1px solid #1b4a68}
+      .mobile-cta .cta{display:block;width:100%;padding:13px;font-size:17px}
+    }
   </style>
 </head>
 <body>
-  <main class="wrap">
-    <div class="top"><span class="accent">MRI AI Review</span></div>
-    <section class="hero">
+  <header class="bar"><div class="wrap"><span class="brand"><span class="accent">MRI</span> AI Review</span><a class="cta" href="#contact">לבדיקת התאמה</a></div></header>
+
+  <div class="hero-bg">
+    <section class="hero wrap">
       <div>
-        <h1>בחינה נוספת של MRI באמצעות <span class="accent">מספר כלי AI מתקדמים</span></h1>
-        <p class="lead">בדיקה טכנולוגית מעמיקה המשלבת כמה מנועי AI, הצלבת תוצאות והפקת דו״ח מסודר וברור.</p>
-        <div class="price"><b>499 ₪</b><span>לבחינת AI אחת, כולל איסוף והחזרה עד הבית</span></div><br>
-        <a class="cta" href="#contact">להשארת פרטים</a>
+        <span class="eyebrow">מבט נוסף ומעמיק על בדיקת ה־MRI שלכם</span>
+        <h1>בחינה נוספת של MRI <span class="accent">באמצעות AI</span></h1>
+        <p class="lead">כמה ממודלי ה־AI המובילים בעולם בוחנים את הבדיקה שלכם, מצליבים את המסקנות ביניהם ומפיקים דו״ח כתוב, ברור ומסודר, כדי שתגיעו לשיחה עם הרופא מוכנים יותר ועם השאלות הנכונות.</p>
+        <ul class="ticks">
+          <li>הצלבה בין כמה מודלי AI מובילים, לא מודל יחיד</li>
+          <li>דו״ח מפורט עם תמונות מסומנות והסבר לכל ממצא</li>
+          <li>שליח עד הבית בשני הכיוונים, בלי לארוז ובלי ניירת</li>
+        </ul>
+        <div class="pricebox">
+          <div class="num">499 <small>₪</small></div>
+          <div class="what">מחיר כולל לבחינה אחת<br><b>כולל שליח שאוסף את הדיסק ומחזיר אותו יחד עם התוצאות</b></div>
+        </div>
+        <div class="hero-actions">
+          <a class="cta" href="#contact">אני רוצה בחינה נוספת ←</a>
+          <a class="cta ghost" href="#sample">צפו בדוח לדוגמה</a>
+        </div>
+        <p class="mini-note">משאירים שם וטלפון בלבד · חוזרים אליכם להסבר קצר · בלי התחייבות</p>
       </div>
-      <img src="assets/hero-headline-v2.png" alt="בחינה נוספת של MRI באמצעות AI">
+      <img src="assets/hero-headline-v2.jpg" width="1000" height="1000" alt="בחינה נוספת של MRI באמצעות AI" fetchpriority="high">
+    </section>
+  </div>
+
+  <div class="strip"><div class="wrap">
+    <div><b>כמה מודלי AI</b><span>הצלבה ביניהם</span></div>
+    <div><b>דו״ח כתוב</b><span>עם תמונות מסומנות</span></div>
+    <div><b>שליח הלוך ושוב</b><span>כלול במחיר</span></div>
+    <div><b>פרטיות</b><span>בלי פרסום מותאם</span></div>
+  </div></div>
+
+  <main>
+    <section class="section wrap">
+      <div class="notice"><b>חשוב לדעת:</b> בשירות לא מעורב גורם רפואי. התוצר אינו ייעוץ רפואי, אבחון או פרשנות רפואית, אלא בחינה נוספת באמצעות AI. מערכות AI עלולות לטעות, להחמיץ ממצאים או להציג מסקנות שגויות. אין לקבל החלטות רפואיות על בסיס התוצר; כל שאלה רפואית יש לברר מול רופא או רדיולוג מוסמך.</div>
     </section>
 
-    <div class="notice">חשוב: בשירות לא מעורב גורם רפואי. התוצר אינו ייעוץ, אבחון או פענוח רפואי, אלא בחינה נוספת ומעמיקה באמצעות AI. מערכות AI עלולות לטעות, להחמיץ ממצאים או להציג מסקנות שגויות. אין לקבל החלטה רפואית על בסיס התוצר ויש לפנות לרדיולוג/רופא מוסמך.</div>
-
-    <section class="section">
-      <h2>מה מקבלים?</h2>
+    <section class="section wrap" style="padding-top:10px">
+      <h2>למה הבחינה שלנו <span class="accent">מתקדמת יותר?</span></h2>
+      <p class="sub">במקום להסתמך על כלי אחד, כל מקרה עובר דרך כמה מהמודלים המתקדמים ביותר שקיימים היום, והתוצאות מוצלבות ומאורגנות לדו״ח אחד שקל לקרוא.</p>
+      <div class="models"><span>Claude</span><span>GPT</span><span>Gemini</span></div>
       <div class="grid">
-        <article class="card"><h3>בחינה רב־כלית</h3><p>עיבוד והשוואה באמצעות מספר גישות וכלי AI מתקדמים, בהתאם לסוג הקבצים שנמסרו.</p></article>
-        <article class="card"><h3>תוצר מסודר</h3><p>סיכום כתוב של תצפיות, אי־ודאויות ונקודות שכדאי לשקול להעלות מול איש מקצוע רפואי.</p></article>
-        <article class="card"><h3>דו״ח שימושי</h3><p>נקודות מרכזיות, שאלות להמשך והצגה ברורה שנועדה לעזור להבין את חומרי הבדיקה לעומק.</p></article>
+        <article class="card"><div class="ic">🧠</div><h3>כמה מודלים מובילים בעולם</h3><p>כל מקרה נבחן במקביל על ידי מודלים מובילים בעולם כמו Claude, GPT ו־Gemini, הגרסאות העדכניות ממעבדות ה־AI המובילות.</p></article>
+        <article class="card"><div class="ic">🔁</div><h3>הצלבה בין המודלים</h3><p>המסקנות של המודלים מושוות זו לזו. היכן שהם מסכימים ואיפה שהם חלוקים, זה מצוין בדו״ח במפורש.</p></article>
+        <article class="card"><div class="ic">📄</div><h3>דו״ח כתוב ומובנה</h3><p>דו״ח מסודר עם תמונות מסומנות מתוך הבדיקה והסבר במילים פשוטות לכל ממצא שעלה.</p></article>
+        <article class="card"><div class="ic">⚖️</div><h3>אי־ודאות בגלוי</h3><p>הדו״ח לא מסתיר ספקות: הוא מציין מה לא ניתן לקבוע, אילו מגבלות יש לחומר ומה עשוי להיות שגוי.</p></article>
+        <article class="card"><div class="ic">❓</div><h3>שאלות לרופא</h3><p>רשימת שאלות ממוקדות להביא לשיחה עם הרופא, כדי להפיק ממנה יותר.</p></article>
+        <article class="card"><div class="ic">⚡</div><h3>מהיר ופשוט</h3><p>בלי תורים ובלי להעלות קבצים: השליח אוסף, אנחנו בוחנים, והתוצאות חוזרות אליכם הביתה.</p></article>
+        <article class="card"><div class="ic">🚚</div><h3>שליח עד הבית, הלוך ושוב</h3><p>השליח מגיע עם אריזה מתאימה, אתם לא צריכים לארוז כלום. הדיסק חוזר אליכם יחד עם התוצאות.</p></article>
+        <article class="card"><div class="ic">🗂️</div><h3>בלי ניירת</h3><p>אין טפסים להגיש ואין צורך בהפניה. משאירים שם וטלפון, ואנחנו מסדרים את השאר.</p></article>
+        <article class="card"><div class="ic">🔒</div><h3>פרטיות</h3><p>המידע שלכם לא משמש לפרסום מותאם אישית ולא נמסר לצדדים שלישיים לצורכי שיווק. בדף אין פיקסלים של מעקב.</p></article>
+      </div>
+      <div class="center"><a class="cta" href="#contact">השאירו פרטים ונחזור אליכם ←</a></div>
+    </section>
+
+    <section class="section wrap" id="how">
+      <h2>איך זה עובד? <span class="accent">4 צעדים פשוטים</span></h2>
+      <p class="sub">כל התהליך מהבית, בלי להעלות קבצים ובלי להתעסק עם אריזה.</p>
+      <div class="steps">
+        <div class="step"><h3>משאירים פרטים</h3><p>שם וטלפון בלבד. אנחנו חוזרים לשיחה קצרה, מסבירים מה כולל השירות ומוודאים שיש לכם דיסק MRI.</p></div>
+        <div class="step"><h3>שליח אוסף מהבית</h3><p>השליח מגיע עם האריזה ואוסף את הדיסק. אתם לא אורזים כלום.</p></div>
+        <div class="step"><h3>בחינה והצלבה ב־AI</h3><p>כמה מודלי AI מובילים בוחנים את הבדיקה, והמסקנות שלהם מוצלבות ומאורגנות לדו״ח אחד.</p></div>
+        <div class="step"><h3>הכול חוזר אליכם</h3><p>שליח מחזיר את הדיסק המקורי יחד עם הדו״ח הכתוב. האיסוף וההחזרה כלולים ב־499 ₪.</p></div>
       </div>
     </section>
 
-    <section class="section">
-      <h2>איך התהליך עובד?</h2>
-      <div class="grid">
-        <article class="card"><h3>1. שיחת התאמה קצרה</h3><p>מסבירים מה כולל השירות, בודקים שקבצי ההדמיה זמינים ועונים על שאלות.</p></article>
-        <article class="card"><h3>2. איסוף מהבית</h3><p>שליח מגיע עד הבית לאסוף את דיסק ה־MRI. אין צורך להעלות קבצים או להסתבך עם העברה דיגיטלית.</p></article>
-        <article class="card"><h3>3. ניתוח והצלבה</h3><p>מספר כלי AI בוחנים את החומר, והתוצאות מוצלבות ומאורגנות למסמך אחד.</p></article>
+    <section class="section sample" id="sample">
+      <div class="wrap">
+        <h2>ככה נראה <span class="accent">הדו״ח</span></h2>
+        <span class="tag">דוגמה ממקרה לימודי פומבי · לא לקוח אמיתי</span>
+        <p class="sub">הדוגמאות הוכנו על מקרה שפורסם במאמר מדעי בגישה פתוחה (CC BY 4.0), ונועדו להראות את מבנה התוצר: סיכום, תמונות מסומנות, הסבר לכל ממצא, אפשרויות חלופיות ומגבלות.</p>
+        <div class="samples">
+          <a class="doc" href="assets/sample-report-short.pdf" target="_blank" rel="noopener">
+            <img src="assets/sample-report-short.jpg" width="774" height="1095" loading="lazy" alt="עמוד ראשון של דוח תמציתי לדוגמה">
+            <b>דו״ח תמציתי (עמוד אחד)</b><span>תמונת מצב מהירה: הממצאים המרכזיים, אפשרויות חלופיות ומגבלות.</span><span class="open">צפו בדוח לדוגמה ←</span>
+          </a>
+          <a class="doc" href="assets/sample-report-full.pdf" target="_blank" rel="noopener">
+            <img src="assets/sample-report-full.jpg" width="774" height="1095" loading="lazy" alt="עמוד ראשון של דוח מפורט לדוגמה">
+            <b>דו״ח מפורט (6 עמודים)</b><span>ניתוח לפי רצף, תמונות מסומנות, הסבר לכל ממצא ומה לא ניתן לקבוע.</span><span class="open">צפו בדוח לדוגמה ←</span>
+          </a>
+          <a class="doc" href="assets/sample-report-full.pdf#page=2" target="_blank" rel="noopener">
+            <img src="assets/sample-report-full-figs.jpg" width="774" height="1095" loading="lazy" alt="עמוד תמונות מסומנות מתוך הדוח המפורט לדוגמה">
+            <b>תמונות מסומנות</b><span>סימון צבעוני של כל אזור שנדון בדו״ח, עם מקרא.</span><span class="open">צפו בדוח לדוגמה ←</span>
+          </a>
+        </div>
+        <p class="small" style="margin-top:16px">מקור המקרה: Mansour MA, Khalil DF, Ayad AA. Int J Surg Case Rep. 2023;106:108277 (CC BY 4.0). הדוגמה אינה דו״ח רפואי.</p>
       </div>
-      <div class="grid" style="margin-top:18px">
-        <article class="card"><h3>4. החזרה עד הבית</h3><p>שליח מחזיר את דיסק ה־MRI יחד עם התוצאות. האיסוף וההחזרה כלולים במחיר.</p></article>
-      </div>
-      <details><summary>מה כדאי להכין מראש?</summary><p>את קובצי ה־MRI המקוריים בפורמט DICOM, ובמידת האפשר גם את הדו״ח הקיים לצורך הקשר והשוואה.</p></details>
-      <details><summary>מה מקבלים בסוף?</summary><p>דו״ח כתוב ומובנה הכולל תצפיות, נקודות מרכזיות, אי־ודאויות ושאלות אפשריות להמשך.</p></details>
-      <details><summary>האם מעלים קבצים בטופס?</summary><p>לא. הטופס נועד רק ליצירת קשר. אופן מסירת הקבצים יוסבר בשיחה.</p></details>
     </section>
 
-    <section id="contact" class="formbox">
-      <div><h2>להשארת פרטים</h2><p>השאירו שם וטלפון בלבד. אין לכתוב מידע רפואי בטופס.</p><p><b>מחיר:</b> 499 ₪ לבחינה, כולל שליח עד הבית לאיסוף הדיסק ושליח להחזרת הדיסק והתוצאות.</p></div>
-      <form id="leadForm" class="form" method="post" action="https://yonis-mac-mini.tail2ea6d6.ts.net:8443/lead" accept-charset="utf-8">
-        <label>שם<input name="name" autocomplete="name" maxlength="80" required></label>
-        <label>טלפון<input name="phone" autocomplete="tel" inputmode="tel" maxlength="24" required></label>
-        <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
-        <label class="check"><input type="checkbox" name="consent" value="yes" required><span>אני מסכים/ה שמנהל השירות ישמור את השם והטלפון לצורך חזרה אליי בקשר לשירות, בהתאם להודעת הפרטיות.</span></label>
-        <button type="submit">שליחת פרטים</button>
-        <p id="formStatus" role="status" aria-live="polite"></p>
-      </form>
+    <section class="section wrap" id="faq">
+      <h2>שאלות נפוצות</h2>
+      <details><summary>כמה זה עולה ומה כלול?</summary><p>499 ₪ לבחינה אחת. המחיר כולל שליח שאוסף את דיסק ה־MRI מהבית ושליח שמחזיר את הדיסק יחד עם התוצאות. אין עלויות נוספות על המשלוחים.</p></details>
+      <details><summary>אני צריך/ה לארוז את הדיסק?</summary><p>לא. השליח מגיע עם אריזה מתאימה. רק מוסרים לו את הדיסק.</p></details>
+      <details><summary>אילו מודלי AI משתתפים?</summary><p>הבחינה נעשית עם כמה מהמודלים המובילים בעולם, כמו Claude, GPT ו־Gemini, והתוצאות שלהם מוצלבות זו מול זו. איפה שיש הסכמה או מחלוקת ביניהם, זה כתוב בדו״ח.</p></details>
+      <details><summary>האם זה מחליף רופא או רדיולוג?</summary><p>לא. בשירות לא מעורב גורם רפואי, והתוצר אינו ייעוץ, אבחון או פרשנות רפואית. הוא נועד לעזור לכם להבין טוב יותר את החומר ולהגיע לרופא עם שאלות ממוקדות. אין לקבל החלטות רפואיות על סמך התוצר.</p></details>
+      <details><summary>מה מקבלים בסוף?</summary><p>דו״ח כתוב ומובנה: סיכום, תמונות מסומנות מתוך הבדיקה, הסבר לכל ממצא, נקודות אי־ודאות ומגבלות, ורשימת שאלות שכדאי להעלות מול הרופא. אפשר לראות דוגמה למעלה.</p></details>
+      <details><summary>כמה זמן זה לוקח?</summary><p>התהליך קצר. זמן ההחזרה המשוער נמסר בשיחת ההתאמה, לפני שהשליח יוצא.</p></details>
+      <details><summary>מה צריך להכין?</summary><p>את דיסק ה־MRI שקיבלתם ממכון ההדמיה. אם יש גם דו״ח קיים, אפשר לצרף אותו להקשר והשוואה.</p></details>
+      <details><summary>האם מעלים קבצים או מידע רפואי בטופס?</summary><p>לא. הטופס הוא רק ליצירת קשר: שם וטלפון. אין לכתוב בו מידע רפואי.</p></details>
+      <details><summary>מה עם הפרטיות שלי?</summary><p>נאספים בטופס רק שם וטלפון. המידע לא משמש לפרסום מותאם אישית, לא נמסר לצדדים שלישיים לצורכי שיווק, ובדף אין פיקסלים של מעקב. פרטים מלאים בהודעת הפרטיות למטה.</p></details>
     </section>
 
-    <section class="section small" id="privacy"><h2>הודעת פרטיות</h2><p>נאספים רק שם וטלפון, על בסיס הסכמה מפורשת ולמטרת יצירת קשר בנוגע לשירות. אין להזין מידע רפואי בטופס. הנתונים נשמרים במערכת מקומית מוגנת, מועברים רק למנהל השירות, אינם משמשים לפרסום מותאם אישית ואינם נמסרים לצדדים שלישיים לצורכי שיווק. ליד שלא הבשיל יימחק בתוך 30 יום. אפשר לבקש עיון או מחיקה בעת שיחת החזרה או באמצעות שליחת טופס נוסף עם המילה "מחיקה" בשדה השם.</p></section>
+    <section class="wrap">
+      <section id="contact" class="formbox">
+        <div>
+          <h2>רוצים מבט נוסף על ה־MRI?</h2>
+          <p>השאירו שם וטלפון ונחזור אליכם לשיחה קצרה וללא התחייבות.</p>
+          <p class="p-price"><b>499 ₪</b> לבחינה, כולל שליח עד הבית לאיסוף הדיסק (עם אריזה, אתם לא אורזים כלום) ושליח להחזרת הדיסק והתוצאות.</p>
+          <p class="small" style="color:#5b7280">אין לכתוב מידע רפואי בטופס.</p>
+        </div>
+        <form id="leadForm" class="form" method="post" action="https://yonis-mac-mini.tail2ea6d6.ts.net:8443/lead" accept-charset="utf-8">
+          <label>שם<input name="name" autocomplete="name" maxlength="80" required></label>
+          <label>טלפון<input name="phone" autocomplete="tel" inputmode="tel" maxlength="24" required></label>
+          <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+          <label class="check"><input type="checkbox" name="consent" value="yes" required><span>אני מסכים/ה שמנהל השירות ישמור את השם והטלפון לצורך חזרה אליי בקשר לשירות, בהתאם <a href="#privacy" style="color:#06687c">להודעת הפרטיות</a>.</span></label>
+          <button type="submit">חזרו אליי ←</button>
+          <p id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </section>
+
+    <section class="section wrap small" id="privacy" style="padding-top:0">
+      <div class="notice" style="font-size:14px"><b>הבהרה:</b> בשירות לא מעורב גורם רפואי. התוצר אינו ייעוץ רפואי, אבחון או פרשנות רפואית, והוא עלול להיות שגוי. אין לקבל החלטות רפואיות על בסיסו; יש לפנות לרופא או לרדיולוג מוסמך.</div>
+      <h2 style="font-size:22px;margin-top:26px">הודעת פרטיות</h2>
+      <p>נאספים רק שם וטלפון, על בסיס הסכמה מפורשת ולמטרת יצירת קשר בנוגע לשירות. אין להזין מידע רפואי בטופס. הנתונים נשמרים במערכת מקומית מוגנת, מועברים רק למנהל השירות, אינם משמשים לפרסום מותאם אישית ואינם נמסרים לצדדים שלישיים לצורכי שיווק. ליד שלא הבשיל יימחק בתוך 30 יום. אפשר לבקש עיון או מחיקה בעת שיחת החזרה או באמצעות שליחת טופס נוסף עם המילה "מחיקה" בשדה השם.</p>
+    </section>
   </main>
-  <footer><div class="wrap">MRI AI Review · 2026</div></footer>
+  <footer><div class="wrap">MRI AI Review · 2026 · בחינה טכנולוגית באמצעות AI, ללא מעורבות גורם רפואי</div></footer>
+  <div class="mobile-cta"><a class="cta" href="#contact">השאירו פרטים · 499 ₪ כולל שליח</a></div>
   <script>
     const form = document.getElementById('leadForm');
     const status = document.getElementById('formStatus');
