@@ -142,11 +142,9 @@
           <div class="drop" id="drop">
             <p style="margin:0;font-weight:700">גוררים לכאן קבצים או תיקייה, או בוחרים:</p>
             <div class="btns">
-              <label class="pick" for="fFiles">בחירת קבצים / ZIP</label>
-              <label class="pick" for="fDir">בחירת תיקייה</label>
+              <input id="fFiles" class="vh" type="file" multiple aria-describedby="fileSum"><label class="pick" for="fFiles">בחירת קבצים / ZIP</label>
+              <input id="fDir" class="vh" type="file" webkitdirectory directory multiple aria-describedby="fileSum"><label class="pick" for="fDir">בחירת תיקייה</label>
             </div>
-            <input id="fFiles" type="file" multiple aria-describedby="fileSum">
-            <input id="fDir" type="file" webkitdirectory directory multiple aria-describedby="fileSum">
             <p id="fileSum" class="filesum" aria-live="polite">לא נבחרו קבצים.</p>
           </div>
           <label for="fName">שם <span class="req" aria-hidden="true">*</span></label>

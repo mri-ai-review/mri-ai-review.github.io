@@ -114,7 +114,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .kbd{direction:ltr;unicode-bidi:embed;background:#0d3048;border:1px solid #2b7896;border-radius:6px;padding:0 6px;font-family:ui-monospace,Menlo,monospace;font-size:.92em;color:#e6fbff}
 .types{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
 .types .card h3{font-size:18px}
-.formbox .form input[type=file]{display:none}
+.vh{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;border:0!important;opacity:0}
+.vh:focus-visible+label{outline:3px solid #ffd54a;outline-offset:3px}
 .drop{border:2px dashed #7aa7bd;border-radius:14px;padding:18px;text-align:center;background:#fff;color:#21414f}
 .drop.over{background:#e6f8fb;border-color:#0a8ca1}
 .drop .btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:10px}
