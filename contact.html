@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>יצירת קשר · MRI AI Review</title>
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">דילוג לתוכן הראשי</a>
+  <header class="bar"><div class="wrap"><a class="brand" href="./" style="color:inherit;text-decoration:none"><span class="accent">MRI</span> AI Review</a><a class="cta" href="./#upload">להעלאת הבדיקה</a></div></header>
+  <main id="main" class="wrap legal">
+    <h1>יצירת קשר</h1>
+    <p>לשאלות, לבקשות פרטיות (עיון, תיקון, מחיקה), לבקשות נגישות או לכל נושא אחר. נא <b>לא לכתוב מידע רפואי</b> בהודעה. אם הפנייה נוגעת לבחינה מסוימת, ציינו את מספר העבודה (למשל MR-XXXXXXXX).</p>
+    <div class="panel">
+      <form id="cForm" class="cform" novalidate>
+        <label for="cName">שם<input id="cName" name="name" autocomplete="name" maxlength="80" required aria-required="true"></label>
+        <label for="cContact">טלפון או אימייל לחזרה<input id="cContact" name="contact" autocomplete="email" maxlength="120" required aria-required="true"></label>
+        <label for="cTopic">נושא
+          <select id="cTopic" name="topic">
+            <option value="general">שאלה כללית</option>
+            <option value="deletion">בקשה למחיקת מידע</option>
+            <option value="privacy">פרטיות (עיון/תיקון)</option>
+            <option value="accessibility">נגישות</option>
+          </select></label>
+        <label for="cMsg">הודעה<textarea id="cMsg" name="message" rows="5" maxlength="2000" required aria-required="true"></textarea></label>
+        <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+        <button class="btn" type="submit">שליחה</button>
+        <p id="cStatus" role="status" aria-live="polite" style="font-weight:700;color:#06687c"></p>
+      </form>
+    </div>
+    <p class="small">הפרטים משמשים רק לטיפול בפנייה ונשמרים עד 12 חודשים. ראו <a href="privacy.html">מדיניות פרטיות</a>.</p>
+  </main>
+  <footer><div class="wrap">
+    <nav aria-label="קישורים משפטיים"><a href="privacy.html">מדיניות פרטיות</a><a href="terms.html">תנאי שימוש</a><a href="accessibility.html">הצהרת נגישות</a><a href="contact.html" aria-current="page">יצירת קשר</a></nav>
+    MRI AI Review · בחינה טכנולוגית באמצעות AI, ללא מעורבות גורם רפואי
+  </div></footer>
+  <script>
+  (function () {
+    var f = document.getElementById('cForm'), st = document.getElementById('cStatus');
+    f.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      var el = f.elements;
+      var c = el['contact'].value.trim();
+      if (el['name'].value.trim().length < 2 || !(/^[+0-9 ()-]{8,24}$/.test(c) || /^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$/.test(c)) || el['message'].value.trim().length < 5) {
+        st.style.color = '#a1260f'; st.textContent = 'נא למלא שם, טלפון או אימייל תקינים והודעה.'; return;
+      }
+      st.style.color = '#06687c'; st.textContent = 'שולחים…';
+      try {
+        var r = await fetch('https://yonis-mac-mini.tail2ea6d6.ts.net:8443/api/contact', { method: 'POST', body: new URLSearchParams(new FormData(f)) });
+        if (!r.ok) throw new Error();
+        f.reset(); st.textContent = 'תודה, הפנייה התקבלה. נחזור אליכם בהקדם.';
+      } catch (_) { st.style.color = '#a1260f'; st.textContent = 'לא הצלחנו לשלוח כרגע. נא לנסות שוב בעוד רגע.'; }
+    });
+  })();
+  </script>
+</body>
+</html>

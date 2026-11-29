@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <title>מעקב אחר הבחינה · MRI AI Review</title>
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">דילוג לתוכן הראשי</a>
+  <header class="bar"><div class="wrap"><a class="brand" href="./" style="color:inherit;text-decoration:none"><span class="accent">MRI</span> AI Review</a></div></header>
+  <main id="main" class="wrap" style="max-width:760px">
+    <section class="panel" id="pProgress" aria-labelledby="t1">
+      <h1 id="t1" style="font-size:30px;margin:0 0 6px">האנליזה מתבצעת <span class="spinner" id="spin" aria-hidden="true"></span></h1>
+      <p>מספר עבודה: <b class="mono" id="jobId">—</b></p>
+      <p id="msg" role="status" aria-live="polite">טוענים את מצב הבחינה…</p>
+      <ol class="steplist" id="steps" aria-label="שלבי הבחינה"></ol>
+      <p class="small" style="color:#4b6270">אפשר להשאיר את העמוד פתוח, הוא מתעדכן לבד. אפשר גם לסגור ולחזור מאוחר יותר <b>דרך אותו קישור בדיוק</b> (מומלץ לשמור אותו במועדפים). הקישור אישי, אל תשתפו אותו. הדו״ח זמין להורדה 30 יום.</p>
+    </section>
+
+    <section class="panel hidden" id="pReady" aria-labelledby="t2">
+      <h1 id="t2" style="font-size:30px;margin:0 0 6px">הדו״ח שלכם מוכן ✓</h1>
+      <p>הבחינה הסתיימה והופק דו״ח PDF בעברית: סיכום של עמוד אחד ודוח מפורט עם תמונות מסומנות.</p>
+      <div class="paybox" aria-label="סיכום הזמנה">
+        <div class="row"><span>בחינת MRI באמצעות AI (Claude + GPT)</span><span>99 ₪</span></div>
+        <div class="row"><span>דו״ח PDF: סיכום + דוח מפורט</span><span>כלול</span></div>
+        <div class="row total"><span>סה״כ לתשלום</span><span>99 ₪</span></div>
+      </div>
+      <p style="margin-top:16px"><button class="btn" id="payBtn" type="button">מעבר לתשלום · 99 ₪</button></p>
+    </section>
+
+    <section class="panel hidden" id="pPay" aria-labelledby="t3">
+      <h1 id="t3" style="font-size:28px;margin:0 0 6px">תשלום</h1>
+      <div class="paybox">
+        <div class="row"><span>מספר עבודה</span><span class="mono" id="jobId2"></span></div>
+        <div class="row"><span>בחינת MRI באמצעות AI</span><span>99 ₪</span></div>
+        <div class="row total"><span>סה״כ</span><span>99 ₪</span></div>
+      </div>
+      <p id="payMsg" role="status" aria-live="polite" style="margin-top:14px"><span class="spinner" aria-hidden="true"></span> מכינים את התשלום…</p>
+    </section>
+
+    <section class="panel hidden" id="pFree" aria-labelledby="t4" tabindex="-1">
+      <h1 id="t4" class="gift" style="margin:0 0 8px">🎁 בשל מבצע היכרות האנליזה בוצעה בחינם</h1>
+      <p>לא חויבתם בשום סכום ולא נדרשים פרטי תשלום. הדו״ח שלכם זמין להורדה:</p>
+      <p><a class="btn" id="dlBtn" href="#" download>⬇ הורדת הדו״ח (PDF)</a></p>
+      <div class="notice" style="background:#fff4d6;color:#3b2f06;border-color:#e2b33c"><b style="color:#7a4a00">חשוב:</b> הדו״ח הופק על ידי מערכות AI בלבד, ללא מעורבות רופא. הוא אינו ייעוץ או אבחון רפואי ועלול להכיל טעויות. כדאי להביא אותו לשיחה עם הרופא המטפל ולא לקבל החלטות רפואיות על בסיסו. במצב חירום פנו למד״א (101) או לחדר מיון.</div>
+      <p class="small" style="color:#4b6270">הדו״ח וכל פרטי העבודה יימחקו אוטומטית 30 יום מיום ההעלאה. הקבצים שהעליתם כבר נמחקו. לבקשה למחיקה מוקדמת: <a href="contact.html">יצירת קשר</a>.</p>
+    </section>
+
+    <section class="panel hidden" id="pFail" aria-labelledby="t5">
+      <h1 id="t5" style="font-size:28px;margin:0 0 6px">לא הצלחנו להשלים את הבחינה</h1>
+      <p id="failMsg"></p>
+      <p>לא חויבתם בשום סכום. אפשר <a href="./#upload">לנסות להעלות שוב</a> או <a href="contact.html">לפנות אלינו</a> עם מספר העבודה <b class="mono" id="jobId3"></b>.</p>
+    </section>
+  </main>
+  <footer><div class="wrap">
+    <nav aria-label="קישורים משפטיים"><a href="privacy.html">מדיניות פרטיות</a><a href="terms.html">תנאי שימוש</a><a href="accessibility.html">הצהרת נגישות</a><a href="contact.html">יצירת קשר</a></nav>
+    MRI AI Review · בחינה טכנולוגית באמצעות AI, ללא מעורבות גורם רפואי
+  </div></footer>
+  <script>
+  (function () {
+    'use strict';
+    var API = 'https://yonis-mac-mini.tail2ea6d6.ts.net:8443';
+    var h = new URLSearchParams(location.hash.slice(1));
+    var job = h.get('j') || '', tok = h.get('t') || '';
+    var $ = function (id) { return document.getElementById(id); };
+    var q = '?j=' + encodeURIComponent(job) + '&t=' + encodeURIComponent(tok);
+    var STEPS = ['הקבצים התקבלו', 'חילוץ ובדיקת הקבצים', 'הכנת תמונות והסרת פרטים מזהים', 'ניתוח ראשוני של כל תמונה (GPT)', 'ניתוח מעמיק והצלבה (Claude)', 'הפקת הדוח'];
+    $('jobId').textContent = job || '—'; $('jobId2').textContent = job; $('jobId3').textContent = job;
+    function show(id) { ['pProgress', 'pReady', 'pPay', 'pFree', 'pFail'].forEach(function (p) { $(p).classList.toggle('hidden', p !== id); }); }
+    function drawSteps(steps, state) {
+      var ol = $('steps'); ol.innerHTML = '';
+      STEPS.forEach(function (label, i) {
+        var s = steps[i] || {}, li = document.createElement('li');
+        var done = s.done || (i === 0 && state !== 'uploading');
+        li.className = done ? 'done' : (s.active ? 'active' : '');
+        var dot = document.createElement('span'); dot.className = 'dot'; dot.setAttribute('aria-hidden', 'true'); dot.textContent = done ? '✓' : String(i + 1);
+        var tx = document.createElement('span'); tx.textContent = label + (done ? ' (הושלם)' : s.active ? ' (בביצוע)' : '');
+        li.appendChild(dot); li.appendChild(tx); ol.appendChild(li);
+      });
+    }
+    function reveal() {
+      $('dlBtn').href = API + '/api/report' + q;
+      show('pFree'); $('pFree').focus();
+    }
+    var timer = null, lastMsg = '';
+    async function poll() {
+      try {
+        var r = await fetch(API + '/api/status' + q, { cache: 'no-store' });
+        if (r.status === 403) { $('msg').textContent = 'הקישור אינו תקף או שפג תוקפו (הדו״חות נמחקים 30 יום אחרי ההעלאה).'; $('spin').style.display = 'none'; return; }
+        var s = await r.json();
+        if (s.state === 'done' && s.ready) {
+          if (s.revealed) return reveal();
+          show('pReady'); return;
+        }
+        if (s.state === 'failed') { $('failMsg').textContent = s.message || 'אירעה תקלה בעיבוד.'; show('pFail'); return; }
+        drawSteps(s.steps || [], s.state);
+        var m = s.state === 'uploading' ? 'ההעלאה לא הושלמה. אם סגרתם את העמוד באמצע, נא להעלות שוב מעמוד הבית.' :
+          s.state === 'queued' ? ('הבחינה בתור' + (s.queue_pos ? ' (לפניכם ' + s.queue_pos + ')' : '') + ' ותתחיל בקרוב.') :
+          (s.message ? s.message + '…' : 'האנליזה מתבצעת…');
+        if (m !== lastMsg) { $('msg').textContent = m; lastMsg = m; }
+      } catch (e) {
+        $('msg').textContent = 'אין חיבור לשרת כרגע. ננסה שוב בעוד רגע…';
+      }
+      timer = setTimeout(poll, 5000);
+    }
+    $('payBtn').addEventListener('click', async function () {
+      show('pPay');
+      await new Promise(function (r) { setTimeout(r, 1800); });
+      try { await fetch(API + '/api/reveal' + q, { method: 'POST' }); } catch (e) {}
+      reveal();
+    });
+    if (!job || !tok) { $('msg').textContent = 'חסר קישור מעקב. השתמשו בקישור שקיבלתם אחרי ההעלאה.'; $('spin').style.display = 'none'; }
+    else { drawSteps([], 'queued'); poll(); }
+  })();
+  </script>
+</body>
+</html>
