@@ -59,9 +59,11 @@
     <nav aria-label="קישורים משפטיים"><a href="privacy.html">מדיניות פרטיות</a><a href="terms.html">תנאי שימוש</a><a href="accessibility.html">הצהרת נגישות</a><a href="contact.html">יצירת קשר</a></nav>
     MRI AI Review · בחינה טכנולוגית באמצעות AI, ללא מעורבות גורם רפואי
   </div></footer>
+  <script src="assets/ev.js" data-page="status"></script>
   <script>
   (function () {
     'use strict';
+    var ev = window.mriEv || function () {};
     var API = 'https://yonis-mac-mini.tail2ea6d6.ts.net:8443';
     var h = new URLSearchParams(location.hash.slice(1));
     var job = h.get('j') || '', tok = h.get('t') || '';
@@ -83,7 +85,7 @@
     }
     function reveal() {
       $('dlBtn').href = API + '/api/report' + q;
-      show('pFree'); $('pFree').focus();
+      show('pFree'); $('pFree').focus(); ev('reveal_view');
     }
     var timer = null, lastMsg = '';
     async function poll() {
@@ -93,7 +95,7 @@
         var s = await r.json();
         if (s.state === 'done' && s.ready) {
           if (s.revealed) return reveal();
-          show('pReady'); return;
+          show('pReady'); ev('report_ready_view'); return;
         }
         if (s.state === 'failed') { $('failMsg').textContent = s.message || 'אירעה תקלה בעיבוד.'; show('pFail'); return; }
         drawSteps(s.steps || [], s.state);
@@ -107,11 +109,12 @@
       timer = setTimeout(poll, 5000);
     }
     $('payBtn').addEventListener('click', async function () {
-      show('pPay');
+      show('pPay'); ev('pay_view');
       await new Promise(function (r) { setTimeout(r, 1800); });
       try { await fetch(API + '/api/reveal' + q, { method: 'POST' }); } catch (e) {}
       reveal();
     });
+    $('dlBtn').addEventListener('click', function () { ev('download_click'); });
     if (!job || !tok) { $('msg').textContent = 'חסר קישור מעקב. השתמשו בקישור שקיבלתם אחרי ההעלאה.'; $('spin').style.display = 'none'; }
     else { drawSteps([], 'queued'); poll(); }
   })();

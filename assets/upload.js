@@ -11,6 +11,7 @@
   var progBox = document.getElementById('progBox'), progText = document.getElementById('progText');
   var progFill = document.getElementById('progFill'), progBar = document.getElementById('progBar');
   var chosen = [], skipped = 0, uploading = false;
+  var ev = window.mriEv || function () {};
 
   function extOf(name) {
     var base = name.split('/').pop().toLowerCase();
@@ -32,6 +33,7 @@
       chosen.push({ file: f, ext: ext, path: path });
     }
     render();
+    if (chosen.length && ev.countBucket) ev('files_selected', { n: ev.countBucket(chosen.length), z: ev.sizeBucket(total()) });
   }
   function render() {
     var t = total();
@@ -126,8 +128,13 @@
       !(/^[+0-9 ()-]{8,24}$/.test(contact) || /^[^@\s<>"']+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(contact)) ? 'נא למלא טלפון או אימייל תקינים.' :
       !el['consent_health'].checked ? 'נדרשת הסכמה לעיבוד המידע הרפואי.' :
       !el['consent_terms'].checked ? 'נדרש אישור של תנאי השימוש.' : '';
-    if (err) { status.textContent = err; status.style.color = '#a1260f'; return; }
+    if (err) {
+      ev('upload_error', { code: !chosen.length ? 'v_no_files' : t > MAX_TOTAL ? 'v_too_big' : chosen.length > MAX_FILES ? 'v_too_many' :
+        name.length < 2 ? 'v_name' : err.indexOf('טלפון') >= 0 ? 'v_contact' : 'v_consent' });
+      status.textContent = err; status.style.color = '#a1260f'; return;
+    }
     status.style.color = '';
+    var errCode = '';
     uploading = true; btn.disabled = true; progBox.style.display = 'block';
     window.addEventListener('beforeunload', guard);
     try {
@@ -135,12 +142,14 @@
       var r = await fetch(API + '/api/job', { method: 'POST', body: new URLSearchParams(new FormData(form)) });
       var j = await r.json().catch(function () { return {}; });
       if (!r.ok || !j.ok) {
+        errCode = r.status === 429 ? 'job_rate' : r.status === 503 ? 'job_busy' : 'job_' + r.status;
         throw new Error(r.status === 429 ? 'נשלחו יותר מדי בקשות. נא לנסות שוב בעוד שעה.' :
           r.status === 503 ? 'השירות עמוס כרגע. נא לנסות שוב מאוחר יותר.' : 'לא הצלחנו להתחיל את ההעלאה. נא לבדוק את הפרטים ולנסות שוב.');
       }
       if (j.honeypot) { status.textContent = 'תודה.'; return; }
       var job = j.job, token = j.token, done = 0, next = 0;
-      var onBytes = function (n) { done += n; setProg(done, t); };
+      ev('upload_started');
+      var onBytes = function (n) { done += n; setProg(done, t); if (done * 2 >= t) ev('upload_progress_50'); };
       async function workerLoop() {
         while (next < chosen.length) { var i = next++; await uploadFile(job, token, i, chosen[i], onBytes); }
       }
@@ -149,11 +158,14 @@
       await Promise.all(ps);
       setProg(t, t, 'ההעלאה הסתיימה. מעבירים לעמוד המעקב…');
       var fr = await fetch(API + '/api/finalize?j=' + encodeURIComponent(job) + '&t=' + encodeURIComponent(token), { method: 'POST' });
-      if (!fr.ok) throw new Error('ההעלאה הסתיימה אבל לא הצלחנו להתחיל את הבחינה. נא לנסות שוב.');
+      if (!fr.ok) { errCode = 'finalize_' + fr.status; throw new Error('ההעלאה הסתיימה אבל לא הצלחנו להתחיל את הבחינה. נא לנסות שוב.'); }
+      ev('upload_done');
       window.removeEventListener('beforeunload', guard);
       location.href = 'status.html#j=' + encodeURIComponent(job) + '&t=' + encodeURIComponent(token);
     } catch (ex) {
       var m = ex && ex.message;
+      ev('upload_error', { code: errCode || (m === 'magic' || m === 'total' || m === 'network' ? m :
+        (m && /^[a-z_]{1,20}$/.test(m)) ? 'chunk_' + m : 'other') });
       status.style.color = '#a1260f';
       status.textContent = m === 'magic' ? 'אחד הקבצים אינו בפורמט שתואם לסיומת שלו. נא לבדוק ולנסות שוב.' :
         m === 'total' ? 'חריגה מנפח ההעלאה המקסימלי (1.5GB).' :
