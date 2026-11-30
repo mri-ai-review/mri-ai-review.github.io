@@ -20,24 +20,35 @@
       <p class="small" style="color:#4b6270">אפשר להשאיר את העמוד פתוח, הוא מתעדכן לבד. אפשר גם לסגור ולחזור מאוחר יותר <b>דרך אותו קישור בדיוק</b> (מומלץ לשמור אותו במועדפים). הקישור אישי, אל תשתפו אותו. הדו״ח זמין להורדה 30 יום.</p>
     </section>
 
+    <section class="panel hidden" id="pDoc" aria-labelledby="tDoc">
+      <h1 id="tDoc" style="font-size:28px;margin:0 0 6px">הדו״ח שלכם מוכן ✓ · עוד צעד אחד, לא חובה</h1>
+      <p><b>יש לכם דו״ח כתוב מהרופא או מהרדיולוג?</b> העלו אותו (PDF, ‏JPG או PNG) וקבלו <b>30 ₪ הנחה</b>: <del class="was">99 ₪</del> <b>69 ₪</b>. נוסיף לדו״ח שלכם גם עמוד קצר: <b>״השוואה בין בחינת ה־AI לבין הדו״ח הכתוב של הרופא״</b> (נקודות הסכמה, הבדלים ושאלות פתוחות).</p>
+      <form id="docForm" class="form docform" novalidate>
+        <label for="docFile">הדו״ח הכתוב (PDF/JPG/PNG, עד 25MB)</label>
+        <input id="docFile" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png">
+        <div class="docbtns"><button type="submit" id="docBtn">העלאה וקבלת ההנחה</button><button type="button" class="btn light" id="skipBtn">דילוג, המשך במחיר מלא</button></div>
+        <p id="docMsg" role="status" aria-live="polite" class="small" style="margin:0"></p>
+      </form>
+      <p class="small" style="color:#4b6270">ההעלאה מכוסה בהסכמה שנתתם בתחילת התהליך ובאותם כללים: הקובץ מועבר לבדיקה ולהשוואה אצל Anthropic (ארה״ב), נמחק מיד אחרי ההשוואה ולא משמש לשום דבר אחר; התוספת שנוצרת היא חלק מהדו״ח ונמחקת יחד איתו אחרי 30 יום. אם הקובץ לא נראה כמו דו״ח רפואי כתוב, ההנחה לא תחול.</p>
+    </section>
+
+    <section class="panel hidden" id="pDocWait" aria-labelledby="tDocWait">
+      <h1 id="tDocWait" style="font-size:26px;margin:0 0 6px">בודקים את הדו״ח של הרופא <span class="spinner" aria-hidden="true"></span></h1>
+      <p role="status" aria-live="polite">בודקים שהקובץ הוא דו״ח כתוב ומכינים את עמוד ההשוואה. זה לוקח בדרך כלל 1 עד 3 דקות.</p>
+      <div id="slowBox" class="hidden"><p>זה לוקח יותר זמן מהרגיל. אפשר להמתין, או להמשיך במחיר הרגיל.</p><button type="button" class="btn light" id="slowBtn">המשך במחיר הרגיל</button></div>
+    </section>
+
     <section class="panel hidden" id="pReady" aria-labelledby="t2">
       <h1 id="t2" style="font-size:30px;margin:0 0 6px">הדו״ח שלכם מוכן ✓</h1>
       <p>הבחינה הסתיימה והופק דו״ח PDF בעברית: סיכום של עמוד אחד ודוח מפורט עם תמונות מסומנות.</p>
-      <div class="paybox" aria-label="סיכום הזמנה">
-        <div class="row"><span>בחינת MRI באמצעות AI (Claude + GPT)</span><span>99 ₪</span></div>
-        <div class="row"><span>דו״ח PDF: סיכום + דוח מפורט</span><span>כלול</span></div>
-        <div class="row total"><span>סה״כ לתשלום</span><span>99 ₪</span></div>
-      </div>
-      <p style="margin-top:16px"><button class="btn" id="payBtn" type="button">מעבר לתשלום · 99 ₪</button></p>
+      <p id="docNote" class="docnote hidden" role="status"></p>
+      <div class="paybox" id="payRows" aria-label="סיכום הזמנה"></div>
+      <p style="margin-top:16px"><button class="btn" id="payBtn" type="button">מעבר לתשלום</button></p>
     </section>
 
     <section class="panel hidden" id="pPay" aria-labelledby="t3">
       <h1 id="t3" style="font-size:28px;margin:0 0 6px">תשלום</h1>
-      <div class="paybox">
-        <div class="row"><span>מספר עבודה</span><span class="mono" id="jobId2"></span></div>
-        <div class="row"><span>בחינת MRI באמצעות AI</span><span>99 ₪</span></div>
-        <div class="row total"><span>סה״כ</span><span>99 ₪</span></div>
-      </div>
+      <div class="paybox" id="payRows2"></div>
       <p id="payMsg" role="status" aria-live="polite" style="margin-top:14px"><span class="spinner" aria-hidden="true"></span> מכינים את התשלום…</p>
     </section>
 
@@ -45,6 +56,7 @@
       <h1 id="t4" class="gift" style="margin:0 0 8px">🎁 בשל מבצע היכרות האנליזה בוצעה בחינם</h1>
       <p>לא חויבתם בשום סכום ולא נדרשים פרטי תשלום. הדו״ח שלכם זמין להורדה:</p>
       <p><a class="btn" id="dlBtn" href="#" download>⬇ הורדת הדו״ח (PDF)</a></p>
+      <div id="addBox" class="addbox hidden"></div>
       <div class="notice" style="background:#fff4d6;color:#3b2f06;border-color:#e2b33c"><b style="color:#7a4a00">חשוב:</b> הדו״ח הופק על ידי מערכות AI בלבד, ללא מעורבות רופא. הוא אינו ייעוץ או אבחון רפואי ועלול להכיל טעויות. כדאי להביא אותו לשיחה עם הרופא המטפל ולא לקבל החלטות רפואיות על בסיסו. במצב חירום פנו למד״א (101) או לחדר מיון.</div>
       <p class="small" style="color:#4b6270">הדו״ח וכל פרטי העבודה יימחקו אוטומטית 30 יום מיום ההעלאה. הקבצים שהעליתם כבר נמחקו. לבקשה למחיקה מוקדמת: <a href="contact.html">יצירת קשר</a>.</p>
     </section>
@@ -60,64 +72,6 @@
     MRI AI Review · בחינה טכנולוגית באמצעות AI, ללא מעורבות גורם רפואי
   </div></footer>
   <script src="assets/ev.js" data-page="status"></script>
-  <script>
-  (function () {
-    'use strict';
-    var ev = window.mriEv || function () {};
-    var API = 'https://yonis-mac-mini.tail2ea6d6.ts.net:8443';
-    var h = new URLSearchParams(location.hash.slice(1));
-    var job = h.get('j') || '', tok = h.get('t') || '';
-    var $ = function (id) { return document.getElementById(id); };
-    var q = '?j=' + encodeURIComponent(job) + '&t=' + encodeURIComponent(tok);
-    var STEPS = ['הקבצים התקבלו', 'חילוץ ובדיקת הקבצים', 'הכנת תמונות והסרת פרטים מזהים', 'ניתוח ראשוני של כל תמונה (GPT)', 'ניתוח מעמיק והצלבה (Claude)', 'הפקת הדוח'];
-    $('jobId').textContent = job || '—'; $('jobId2').textContent = job; $('jobId3').textContent = job;
-    function show(id) { ['pProgress', 'pReady', 'pPay', 'pFree', 'pFail'].forEach(function (p) { $(p).classList.toggle('hidden', p !== id); }); }
-    function drawSteps(steps, state) {
-      var ol = $('steps'); ol.innerHTML = '';
-      STEPS.forEach(function (label, i) {
-        var s = steps[i] || {}, li = document.createElement('li');
-        var done = s.done || (i === 0 && state !== 'uploading');
-        li.className = done ? 'done' : (s.active ? 'active' : '');
-        var dot = document.createElement('span'); dot.className = 'dot'; dot.setAttribute('aria-hidden', 'true'); dot.textContent = done ? '✓' : String(i + 1);
-        var tx = document.createElement('span'); tx.textContent = label + (done ? ' (הושלם)' : s.active ? ' (בביצוע)' : '');
-        li.appendChild(dot); li.appendChild(tx); ol.appendChild(li);
-      });
-    }
-    function reveal() {
-      $('dlBtn').href = API + '/api/report' + q;
-      show('pFree'); $('pFree').focus(); ev('reveal_view');
-    }
-    var timer = null, lastMsg = '';
-    async function poll() {
-      try {
-        var r = await fetch(API + '/api/status' + q, { cache: 'no-store' });
-        if (r.status === 403) { $('msg').textContent = 'הקישור אינו תקף או שפג תוקפו (הדו״חות נמחקים 30 יום אחרי ההעלאה).'; $('spin').style.display = 'none'; return; }
-        var s = await r.json();
-        if (s.state === 'done' && s.ready) {
-          if (s.revealed) return reveal();
-          show('pReady'); ev('report_ready_view'); return;
-        }
-        if (s.state === 'failed') { $('failMsg').textContent = s.message || 'אירעה תקלה בעיבוד.'; show('pFail'); return; }
-        drawSteps(s.steps || [], s.state);
-        var m = s.state === 'uploading' ? 'ההעלאה לא הושלמה. אם סגרתם את העמוד באמצע, נא להעלות שוב מעמוד הבית.' :
-          s.state === 'queued' ? ('הבחינה בתור' + (s.queue_pos ? ' (לפניכם ' + s.queue_pos + ')' : '') + ' ותתחיל בקרוב.') :
-          (s.message ? s.message + '…' : 'האנליזה מתבצעת…');
-        if (m !== lastMsg) { $('msg').textContent = m; lastMsg = m; }
-      } catch (e) {
-        $('msg').textContent = 'אין חיבור לשרת כרגע. ננסה שוב בעוד רגע…';
-      }
-      timer = setTimeout(poll, 5000);
-    }
-    $('payBtn').addEventListener('click', async function () {
-      show('pPay'); ev('pay_view');
-      await new Promise(function (r) { setTimeout(r, 1800); });
-      try { await fetch(API + '/api/reveal' + q, { method: 'POST' }); } catch (e) {}
-      reveal();
-    });
-    $('dlBtn').addEventListener('click', function () { ev('download_click'); });
-    if (!job || !tok) { $('msg').textContent = 'חסר קישור מעקב. השתמשו בקישור שקיבלתם אחרי ההעלאה.'; $('spin').style.display = 'none'; }
-    else { drawSteps([], 'queued'); poll(); }
-  })();
-  </script>
+  <script src="assets/status.js"></script>
 </body>
 </html>

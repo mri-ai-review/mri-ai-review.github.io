@@ -10,10 +10,12 @@
   <meta property="og:url" content="https://mri-ai-review.github.io/">
   <title>בחינה נוספת של MRI באמצעות AI · 99 ₪ · העלאת קבצים ודו״ח PDF</title>
   <link rel="stylesheet" href="assets/site.css">
+  <link rel="alternate" hreflang="he" href="https://mri-ai-review.github.io/">
+  <link rel="alternate" hreflang="en" href="https://mri-ai-review.github.io/en/">
 </head>
 <body>
   <a class="skip" href="#main">דילוג לתוכן הראשי</a>
-  <header class="bar"><div class="wrap"><span class="brand"><span class="accent">MRI</span> AI Review</span><a class="cta" href="#upload">להעלאת הבדיקה</a></div></header>
+  <header class="bar"><div class="wrap"><span class="brand"><span class="accent">MRI</span> AI Review</span><span class="right"><a class="lang-switch" href="en/" hreflang="en" lang="en">English</a><a class="cta" href="#upload">להעלאת הבדיקה</a></span></div></header>
 
   <div class="hero-bg">
     <section class="hero wrap" aria-labelledby="hero-title">
@@ -152,7 +154,7 @@
         <div>
           <h2 id="upload-title">מעלים את הבדיקה</h2>
           <p>בוחרים קובץ ZIP של הדיסק, תיקייה או קבצים בודדים (DICOM, ‏ZIP, ‏PDF, ‏JPG, ‏PNG), עד 1.5GB בסך הכול.</p>
-          <p class="p-price"><b>99 ₪</b> לבחינה. התשלום מתבצע רק בסוף, אחרי שהדו״ח מוכן.</p>
+          <p class="p-price"><b>99 ₪</b> לבחינה. התשלום מתבצע רק בסוף, אחרי שהדו״ח מוכן. יש לכם דו״ח כתוב מהרופא או מהרדיולוג? בסוף התהליך אפשר להעלות אותו ולקבל <b>30 ₪ הנחה</b> ועמוד השוואה (לא חובה).</p>
           <p class="small" style="color:#4b6270">אחרי ההעלאה תועברו לעמוד מעקב עם קישור אישי. שמרו אותו: דרכו מורידים את הדו״ח. אין לכתוב מידע רפואי בשדות הטופס.</p>
           <p class="small" style="color:#4b6270">שם, ת״ז ותאריך לידה שמופיעים בתגיות קובצי ה־DICOM אינם נשלחים לניתוח. שימו לב: מסמכים וצילומי מסך מועברים לניתוח כפי שהם.</p>
         </div>
@@ -171,7 +173,8 @@
           <input id="fContact" name="contact" autocomplete="email" inputmode="email" maxlength="120" required aria-required="true" aria-describedby="contactHelp">
           <span id="contactHelp" class="small" style="color:#4b6270;margin-top:-8px">רק לחזרה אליכם אם יש תקלה בעיבוד. הדו״ח עצמו זמין להורדה בעמוד המעקב.</span>
           <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
-          <label class="check"><input type="checkbox" name="consent_health" value="yes" required aria-required="true"><span>אני מסכים/ה במפורש לעיבוד המידע הרפואי שאעלה, שהוא מידע בעל רגישות מיוחדת, לצורך הפקת הדו״ח, <b>כולל העברתו לעיבוד אצל ספקי AI בחו״ל (Anthropic ו־OpenAI, ארה״ב)</b>, כמפורט ב<a href="privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות</a>. אני המטופל/ת, או מורשה כדין מטעמו/ה, ובן/בת 18 ומעלה.</span></label>
+          <input type="hidden" name="lang" value="he">
+          <label class="check"><input type="checkbox" name="consent_health" value="yes" required aria-required="true"><span>אני מסכים/ה במפורש לעיבוד המידע הרפואי שאעלה, שהוא מידע בעל רגישות מיוחדת (כולל דו״ח כתוב של רופא, אם אבחר להעלות אותו בשלב האופציונלי בסוף), לצורך הפקת הדו״ח, <b>כולל העברתו לעיבוד אצל ספקי AI בחו״ל (Anthropic ו־OpenAI, ארה״ב)</b>, כמפורט ב<a href="privacy.html" target="_blank" rel="noopener">מדיניות הפרטיות</a>. אני המטופל/ת, או מורשה כדין מטעמו/ה, ובן/בת 18 ומעלה.</span></label>
           <label class="check"><input type="checkbox" name="consent_terms" value="yes" required aria-required="true"><span>קראתי ואני מקבל/ת את <a href="terms.html" target="_blank" rel="noopener">תנאי השימוש</a>. ידוע לי שהתוצר <b>אינו ייעוץ או אבחון רפואי</b>, שלא מעורב בו רופא, ושמערכות AI עלולות לטעות או להחמיץ ממצאים.</span></label>
           <div class="progress-box" id="progBox" role="group" aria-label="התקדמות ההעלאה">
             <div id="progText" aria-live="polite">מתחילים…</div>
@@ -186,6 +189,7 @@
     <section class="section wrap" id="faq" aria-labelledby="faq-title">
       <h2 id="faq-title">שאלות נפוצות</h2>
       <details><summary>כמה זה עולה?</summary><p>99 ₪ לבחינה אחת. התשלום מתבצע רק בסוף, אחרי שהדו״ח מוכן, בעמוד המעקב.</p></details>
+      <details><summary>מה ההנחה על דו״ח הרופא?</summary><p>אחרי שהדו״ח שלכם מוכן, ולפני מסך התשלום, אפשר (לא חובה) להעלות את הדו״ח הכתוב של הרופא או של הרדיולוג (PDF, ‏JPG או PNG). אם הקובץ נראה כמו דו״ח רפואי כתוב, המחיר יורד ל־69 ₪ במקום 99 ₪, ובסוף קובץ ה־PDF נוסף עמוד ״השוואה בין בחינת ה־AI לבין הדו״ח הכתוב של הרופא״. הקובץ נמחק מיד אחרי ההשוואה. אפשר גם לדלג ולהמשיך במחיר המלא.</p></details>
       <details><summary>איך מוצאים את הקבצים בדיסק?</summary><p>על רוב הדיסקים יש תיקייה בשם DICOM (לפעמים IMAGES, IMG או שם של מכון ההדמיה) עם קבצים רבים בלי סיומת או עם סיומת ‎.dcm. אם לא בטוחים, פשוט מעתיקים את כל הדיסק ודוחסים ל־ZIP; אנחנו מוצאים את התמונות לבד ומדלגים על תוכנות הצפייה.</p></details>
       <details><summary>מה הגודל המקסימלי?</summary><p>עד 1.5GB בסך הכול לבחינה, ועד 3,000 קבצים. בדיקת MRI רגילה שוקלת בדרך כלל 50 עד 500MB. בחיבור ביתי ההעלאה לוקחת כמה דקות; חשוב להשאיר את העמוד פתוח עד שההעלאה מסתיימת.</p></details>
       <details><summary>אילו מודלי AI משתתפים?</summary><p>כל תמונה נבחנת בנפרד על ידי GPT של OpenAI. אחר כך Claude Opus של Anthropic עובר על כל התמונות ועל ההערות של GPT, משווה ביניהן ומפיק את הדו״ח. בדו״ח מצוין איפה המודלים מסכימים ואיפה לא, ובאילו מודלים השתמשנו בפועל.</p></details>

@@ -12,6 +12,42 @@
   var progFill = document.getElementById('progFill'), progBar = document.getElementById('progBar');
   var chosen = [], skipped = 0, uploading = false;
   var ev = window.mriEv || function () {};
+  var EN = (document.documentElement.lang || '').slice(0, 2) === 'en';
+  var M = EN ? {
+    none_ok: 'No supported files found (DICOM, ZIP, PDF, JPG, PNG).', none: 'No files selected.',
+    chosen: function (n, sz) { return n + (n === 1 ? ' file selected (' : ' files selected (') + sz + ')'; },
+    skipped: function (n) { return ' · ' + n + ' other files (such as viewer software) will be skipped'; },
+    over: ' · over 1.5 GB, please remove some files', many: ' · more than 3,000 files: please ZIP the folder instead',
+    prog: function (p, a, b) { return 'Uploading… ' + p + '% (' + a + ' of ' + b + ')'; },
+    e_files: 'Please choose files to upload.', e_big: 'The files are larger than 1.5 GB.',
+    e_many: 'More than 3,000 files. Please ZIP the folder and upload the ZIP.', e_name: 'Please enter your name.',
+    e_contact: 'Please enter a valid phone number or email.', e_health: 'Please confirm consent to processing your health data.',
+    e_terms: 'Please accept the Terms of Use.', creating: 'Creating a secure upload…',
+    rate: 'Too many requests. Please try again in an hour.', busy: 'The service is busy right now. Please try again later.',
+    start: 'We could not start the upload. Please check your details and try again.', thanks: 'Thank you.',
+    finished: 'Upload complete. Taking you to your status page…',
+    fin_err: 'The upload finished but we could not start the review. Please try again.',
+    magic: 'One of the files does not match its file type. Please check it and try again.',
+    total: 'The upload is over the 1.5 GB limit.', network: 'The connection dropped during the upload. Please check your internet connection and try again.',
+    other: 'Something went wrong with the upload. Please try again.'
+  } : {
+    none_ok: 'לא נמצאו קבצים מתאימים (DICOM, ZIP, PDF, JPG, PNG).', none: 'לא נבחרו קבצים.',
+    chosen: function (n, sz) { return 'נבחרו ' + n + ' קבצים (' + sz + ')'; },
+    skipped: function (n) { return ' · ' + n + ' קבצים אחרים (כמו תוכנות צפייה) ידולגו'; },
+    over: ' · חריגה מ־1.5GB, נא להסיר חלק מהקבצים', many: ' · יותר מ־3,000 קבצים: עדיף לדחוס ל־ZIP',
+    prog: function (p, a, b) { return 'מעלים… ' + p + '% (' + a + ' מתוך ' + b + ')'; },
+    e_files: 'נא לבחור קבצים להעלאה.', e_big: 'הקבצים גדולים מ־1.5GB.',
+    e_many: 'יותר מ־3,000 קבצים. נא לדחוס את התיקייה ל־ZIP ולהעלות אותו.', e_name: 'נא למלא שם.',
+    e_contact: 'נא למלא טלפון או אימייל תקינים.', e_health: 'נדרשת הסכמה לעיבוד המידע הרפואי.',
+    e_terms: 'נדרש אישור של תנאי השימוש.', creating: 'יוצרים בקשה מאובטחת…',
+    rate: 'נשלחו יותר מדי בקשות. נא לנסות שוב בעוד שעה.', busy: 'השירות עמוס כרגע. נא לנסות שוב מאוחר יותר.',
+    start: 'לא הצלחנו להתחיל את ההעלאה. נא לבדוק את הפרטים ולנסות שוב.', thanks: 'תודה.',
+    finished: 'ההעלאה הסתיימה. מעבירים לעמוד המעקב…',
+    fin_err: 'ההעלאה הסתיימה אבל לא הצלחנו להתחיל את הבחינה. נא לנסות שוב.',
+    magic: 'אחד הקבצים אינו בפורמט שתואם לסיומת שלו. נא לבדוק ולנסות שוב.',
+    total: 'חריגה מנפח ההעלאה המקסימלי (1.5GB).', network: 'החיבור נקטע במהלך ההעלאה. נא לבדוק את החיבור לאינטרנט ולנסות שוב.',
+    other: 'אירעה תקלה בהעלאה. נא לנסות שוב.'
+  };
 
   function extOf(name) {
     var base = name.split('/').pop().toLowerCase();
@@ -38,11 +74,11 @@
   function render() {
     var t = total();
     sum.classList.remove('err');
-    if (!chosen.length) { sum.textContent = skipped ? 'לא נמצאו קבצים מתאימים (DICOM, ZIP, PDF, JPG, PNG).' : 'לא נבחרו קבצים.'; return; }
-    var txt = 'נבחרו ' + chosen.length + ' קבצים (' + mb(t) + ')';
-    if (skipped) txt += ' · ' + skipped + ' קבצים אחרים (כמו תוכנות צפייה) ידולגו';
-    if (t > MAX_TOTAL) { txt += ' · חריגה מ־1.5GB, נא להסיר חלק מהקבצים'; sum.classList.add('err'); }
-    if (chosen.length > MAX_FILES) { txt += ' · יותר מ־3,000 קבצים: עדיף לדחוס ל־ZIP'; sum.classList.add('err'); }
+    if (!chosen.length) { sum.textContent = skipped ? M.none_ok : M.none; return; }
+    var txt = M.chosen(chosen.length, mb(t));
+    if (skipped) txt += M.skipped(skipped);
+    if (t > MAX_TOTAL) { txt += M.over; sum.classList.add('err'); }
+    if (chosen.length > MAX_FILES) { txt += M.many; sum.classList.add('err'); }
     sum.textContent = txt;
   }
   fFiles.addEventListener('change', function () { addFiles(fFiles.files); fFiles.value = ''; });
@@ -82,7 +118,7 @@
     var pct = all ? Math.min(100, Math.floor(done * 100 / all)) : 0;
     progFill.style.width = pct + '%';
     progBar.setAttribute('aria-valuenow', String(pct));
-    progText.textContent = label || ('מעלים… ' + pct + '% (' + mb(done) + ' מתוך ' + mb(all) + ')');
+    progText.textContent = label || M.prog(pct, mb(done), mb(all));
   }
   function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
 
@@ -121,16 +157,16 @@
     status.textContent = '';
     var el = form.elements, name = el['name'].value.trim(), contact = el['contact'].value.trim();
     var t = total();
-    var err = !chosen.length ? 'נא לבחור קבצים להעלאה.' :
-      t > MAX_TOTAL ? 'הקבצים גדולים מ־1.5GB.' :
-      chosen.length > MAX_FILES ? 'יותר מ־3,000 קבצים. נא לדחוס את התיקייה ל־ZIP ולהעלות אותו.' :
-      name.length < 2 ? 'נא למלא שם.' :
-      !(/^[+0-9 ()-]{8,24}$/.test(contact) || /^[^@\s<>"']+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(contact)) ? 'נא למלא טלפון או אימייל תקינים.' :
-      !el['consent_health'].checked ? 'נדרשת הסכמה לעיבוד המידע הרפואי.' :
-      !el['consent_terms'].checked ? 'נדרש אישור של תנאי השימוש.' : '';
+    var err = !chosen.length ? M.e_files :
+      t > MAX_TOTAL ? M.e_big :
+      chosen.length > MAX_FILES ? M.e_many :
+      name.length < 2 ? M.e_name :
+      !(/^[+0-9 ()-]{8,24}$/.test(contact) || /^[^@\s<>"']+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(contact)) ? M.e_contact :
+      !el['consent_health'].checked ? M.e_health :
+      !el['consent_terms'].checked ? M.e_terms : '';
     if (err) {
       ev('upload_error', { code: !chosen.length ? 'v_no_files' : t > MAX_TOTAL ? 'v_too_big' : chosen.length > MAX_FILES ? 'v_too_many' :
-        name.length < 2 ? 'v_name' : err.indexOf('טלפון') >= 0 ? 'v_contact' : 'v_consent' });
+        name.length < 2 ? 'v_name' : err === M.e_contact ? 'v_contact' : 'v_consent' });
       status.textContent = err; status.style.color = '#a1260f'; return;
     }
     status.style.color = '';
@@ -138,15 +174,14 @@
     uploading = true; btn.disabled = true; progBox.style.display = 'block';
     window.addEventListener('beforeunload', guard);
     try {
-      setProg(0, t, 'יוצרים בקשה מאובטחת…');
+      setProg(0, t, M.creating);
       var r = await fetch(API + '/api/job', { method: 'POST', body: new URLSearchParams(new FormData(form)) });
       var j = await r.json().catch(function () { return {}; });
       if (!r.ok || !j.ok) {
         errCode = r.status === 429 ? 'job_rate' : r.status === 503 ? 'job_busy' : 'job_' + r.status;
-        throw new Error(r.status === 429 ? 'נשלחו יותר מדי בקשות. נא לנסות שוב בעוד שעה.' :
-          r.status === 503 ? 'השירות עמוס כרגע. נא לנסות שוב מאוחר יותר.' : 'לא הצלחנו להתחיל את ההעלאה. נא לבדוק את הפרטים ולנסות שוב.');
+        throw Object.assign(new Error(r.status === 429 ? M.rate : r.status === 503 ? M.busy : M.start), { user: true });
       }
-      if (j.honeypot) { status.textContent = 'תודה.'; return; }
+      if (j.honeypot) { status.textContent = M.thanks; return; }
       var job = j.job, token = j.token, done = 0, next = 0;
       ev('upload_started');
       var onBytes = function (n) { done += n; setProg(done, t); if (done * 2 >= t) ev('upload_progress_50'); };
@@ -156,9 +191,9 @@
       var lanes = chosen.length > 20 ? 4 : 2;
       var ps = []; for (var k = 0; k < lanes; k++) ps.push(workerLoop());
       await Promise.all(ps);
-      setProg(t, t, 'ההעלאה הסתיימה. מעבירים לעמוד המעקב…');
+      setProg(t, t, M.finished);
       var fr = await fetch(API + '/api/finalize?j=' + encodeURIComponent(job) + '&t=' + encodeURIComponent(token), { method: 'POST' });
-      if (!fr.ok) { errCode = 'finalize_' + fr.status; throw new Error('ההעלאה הסתיימה אבל לא הצלחנו להתחיל את הבחינה. נא לנסות שוב.'); }
+      if (!fr.ok) { errCode = 'finalize_' + fr.status; throw Object.assign(new Error(M.fin_err), { user: true }); }
       ev('upload_done');
       window.removeEventListener('beforeunload', guard);
       location.href = 'status.html#j=' + encodeURIComponent(job) + '&t=' + encodeURIComponent(token);
@@ -167,10 +202,8 @@
       ev('upload_error', { code: errCode || (m === 'magic' || m === 'total' || m === 'network' ? m :
         (m && /^[a-z_]{1,20}$/.test(m)) ? 'chunk_' + m : 'other') });
       status.style.color = '#a1260f';
-      status.textContent = m === 'magic' ? 'אחד הקבצים אינו בפורמט שתואם לסיומת שלו. נא לבדוק ולנסות שוב.' :
-        m === 'total' ? 'חריגה מנפח ההעלאה המקסימלי (1.5GB).' :
-        m === 'network' ? 'החיבור נקטע במהלך ההעלאה. נא לבדוק את החיבור לאינטרנט ולנסות שוב.' :
-        (m && /[֐-׿]/.test(m)) ? m : 'אירעה תקלה בהעלאה. נא לנסות שוב.';
+      status.textContent = m === 'magic' ? M.magic : m === 'total' ? M.total : m === 'network' ? M.network :
+        (ex && ex.user) ? m : M.other;
       progBox.style.display = 'none';
     } finally {
       uploading = false; btn.disabled = false;

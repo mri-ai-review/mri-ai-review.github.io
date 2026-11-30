@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <title>Review status · MRI AI Review</title>
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="bar"><div class="wrap"><a class="brand" href="./" style="color:inherit;text-decoration:none"><span class="accent">MRI</span> AI Review</a></div></header>
+  <main id="main" class="wrap" style="max-width:760px">
+    <section class="panel" id="pProgress" aria-labelledby="t1">
+      <h1 id="t1" style="font-size:30px;margin:0 0 6px">Your review is running <span class="spinner" id="spin" aria-hidden="true"></span></h1>
+      <p>Job ID: <b class="mono" id="jobId">—</b></p>
+      <p id="msg" role="status" aria-live="polite">Loading the status of your review…</p>
+      <ol class="steplist" id="steps" aria-label="Review stages"></ol>
+      <p class="small" style="color:#4b6270">You can keep this page open; it updates on its own. You can also close it and come back later <b>using exactly the same link</b> (we suggest bookmarking it). The link is personal, so please don't share it. Your report stays available for 30 days.</p>
+    </section>
+
+    <section class="panel hidden" id="pDoc" aria-labelledby="tDoc">
+      <h1 id="tDoc" style="font-size:28px;margin:0 0 6px">Your report is ready ✓ · one optional extra step</h1>
+      <p><b>Do you have a written report from your doctor or radiologist?</b> Upload it (PDF, JPG or PNG) and get <b>$10 off</b>: <del class="was">$35</del> <b>$25</b>. We'll also add a short page to your report: <b>"How the AI review compares with your doctor's written report"</b> (agreements, differences and open questions).</p>
+      <form id="docForm" class="form docform" novalidate>
+        <label for="docFile">Written report (PDF/JPG/PNG, up to 25 MB)</label>
+        <input id="docFile" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png">
+        <div class="docbtns"><button type="submit" id="docBtn">Upload and get $10 off</button><button type="button" class="btn light" id="skipBtn">Skip, continue at full price</button></div>
+        <p id="docMsg" role="status" aria-live="polite" class="small" style="margin:0"></p>
+      </form>
+      <p class="small" style="color:#4b6270">This upload is covered by the consent you gave at the start and follows the same rules: the file is sent to Anthropic (US) to be checked and compared, deleted right after the comparison and not used for anything else. The comparison page becomes part of your report and is deleted with it after 30 days. If the file doesn't look like a written clinical report, no discount applies.</p>
+    </section>
+
+    <section class="panel hidden" id="pDocWait" aria-labelledby="tDocWait">
+      <h1 id="tDocWait" style="font-size:26px;margin:0 0 6px">Checking your doctor's report <span class="spinner" aria-hidden="true"></span></h1>
+      <p role="status" aria-live="polite">We're checking that the file is a written report and preparing the comparison page. This usually takes 1 to 3 minutes.</p>
+      <div id="slowBox" class="hidden"><p>This is taking longer than usual. You can wait, or continue at the regular price.</p><button type="button" class="btn light" id="slowBtn">Continue at the regular price</button></div>
+    </section>
+
+    <section class="panel hidden" id="pReady" aria-labelledby="t2">
+      <h1 id="t2" style="font-size:30px;margin:0 0 6px">Your report is ready ✓</h1>
+      <p>The review is complete and your PDF report in English is ready: a one-page summary and a detailed report with annotated images.</p>
+      <p id="docNote" class="docnote hidden" role="status"></p>
+      <div class="paybox" id="payRows" aria-label="Order summary"></div>
+      <p style="margin-top:16px"><button class="btn" id="payBtn" type="button">Continue to payment</button></p>
+    </section>
+
+    <section class="panel hidden" id="pPay" aria-labelledby="t3">
+      <h1 id="t3" style="font-size:28px;margin:0 0 6px">Payment</h1>
+      <div class="paybox" id="payRows2"></div>
+      <p id="payMsg" role="status" aria-live="polite" style="margin-top:14px"><span class="spinner" aria-hidden="true"></span> Preparing payment…</p>
+    </section>
+
+    <section class="panel hidden" id="pFree" aria-labelledby="t4" tabindex="-1">
+      <h1 id="t4" class="gift" style="margin:0 0 8px">🎁 As part of our launch offer, your review is free</h1>
+      <p>You have not been charged anything and no payment details are needed. Your report is ready to download:</p>
+      <p><a class="btn" id="dlBtn" href="#" download>⬇ Download your report (PDF)</a></p>
+      <div id="addBox" class="addbox hidden"></div>
+      <div class="notice" style="background:#fff4d6;color:#3b2f06;border-color:#e2b33c"><b style="color:#7a4a00">Important:</b> this report was produced by AI systems only, with no doctor involved. It is not medical advice or a diagnosis and may contain mistakes. Bring it to a conversation with your treating doctor, and don't make medical decisions based on it. In an emergency, call your local emergency number.</div>
+      <p class="small" style="color:#4b6270">Your report and all job details will be deleted automatically 30 days after upload. The files you uploaded have already been deleted. To ask for earlier deletion: <a href="contact.html">Contact</a>.</p>
+    </section>
+
+    <section class="panel hidden" id="pFail" aria-labelledby="t5">
+      <h1 id="t5" style="font-size:28px;margin:0 0 6px">We couldn't complete your review</h1>
+      <p id="failMsg"></p>
+      <p>You have not been charged anything. You can <a href="./#upload">try uploading again</a> or <a href="contact.html">contact us</a> with job ID <b class="mono" id="jobId3"></b>.</p>
+    </section>
+  </main>
+  <footer><div class="wrap">
+    <nav aria-label="Legal links"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="accessibility.html">Accessibility</a><a href="contact.html">Contact</a></nav>
+    MRI AI Review · A technology review by AI, with no clinician involved
+  </div></footer>
+  <script src="../assets/ev.js" data-page="status"></script>
+  <script src="../assets/status.js"></script>
+</body>
+</html>

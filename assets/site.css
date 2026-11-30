@@ -157,3 +157,26 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .cform input,.cform select,.cform textarea{width:100%;font:inherit;padding:11px;border:1px solid #9bb1bf;border-radius:10px;background:#fff;margin-top:4px}
 footer nav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:8px}
 @media(max-width:760px){.howto,.types{grid-template-columns:1fr}.panel{padding:20px}}
+/* ---- v3: language switch, doctor's-report step, LTR (English) ---- */
+.bar .right{display:flex;align-items:center;gap:12px}
+.lang-switch{color:#dff8fc;text-decoration:none;font-weight:800;font-size:14px;border:1px solid #2b7896;border-radius:999px;padding:5px 12px;white-space:nowrap}
+.lang-switch:hover{background:#0d3048}
+del.was{color:#7a8c96;font-weight:400}
+.docform{margin:14px 0}
+.docform input[type=file]{padding:10px;background:#fff}
+.docbtns{display:flex;flex-wrap:wrap;gap:10px}
+.docbtns button{flex:1 1 220px}
+.docbtns .btn.light{font-size:17px;padding:13px 18px}
+.docnote{background:#fff4d6;border:1px solid #e2b33c;border-radius:12px;padding:12px 14px;color:#3b2f06!important}
+.docnote.ok{background:#e3f7ec;border-color:#4fb37c;color:#0f3d24!important}
+.addbox{background:#fff;border:1px solid #c7dde6;border-radius:16px;padding:16px 18px;margin:16px 0}
+.addbox h2{font-size:21px;margin:0 0 8px}
+.addbox h3{font-size:17px;margin:12px 0 4px;color:#0b3a4e}
+.addbox ul{margin:0;padding-inline-start:22px;color:#334c5a}
+[dir=ltr] body,html[dir=ltr] body{font-family:"Inter","Segoe UI",Arial,sans-serif}
+[dir=ltr] .ticks li{padding-right:0;padding-left:30px}
+[dir=ltr] .ticks li:before{right:auto;left:0}
+[dir=ltr] .step:before{right:auto;left:20px}
+[dir=ltr] .howto ol{padding-right:0;padding-left:22px}
+[dir=ltr] .notice{border-right:1px solid #2c4a63;border-left:4px solid #e2b33c}
+[dir=ltr] .skip{right:auto;left:12px}

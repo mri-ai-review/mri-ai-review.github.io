@@ -1,11 +1,13 @@
 /* Anonymous funnel counter: per-tab random id in sessionStorage (no cookies, nothing persistent),
-   step names only, no personal data. Respects Do-Not-Track. Fire-and-forget, never blocks the UI. */
+   step names (+ site language he/en) only, no personal data. Respects Do-Not-Track. Fire-and-forget, never blocks the UI. */
 (function () {
   'use strict';
   var URL_EV = 'https://yonis-mac-mini.tail2ea6d6.ts.net:8443/api/ev';
   var off = navigator.doNotTrack === '1' || window.doNotTrack === '1';
   var sent = {}, ONCE = { page_view: 1, scroll_50: 1, form_view: 1, form_start: 1, consent_checked: 1, upload_started: 1,
-    upload_progress_50: 1, upload_done: 1, status_view: 1, report_ready_view: 1, pay_view: 1, reveal_view: 1, legal_view: 1 };
+    upload_progress_50: 1, upload_done: 1, status_view: 1, report_ready_view: 1, pay_view: 1, reveal_view: 1, legal_view: 1,
+    doc_offer_view: 1, doc_skip: 1, doc_upload_started: 1, doc_upload_done: 1, doc_accepted: 1, doc_rejected: 1 };
+  var LANG = (document.documentElement.lang || 'he').slice(0, 2) === 'en' ? 'en' : 'he';
   function sid() {
     try {
       var s = sessionStorage.getItem('mri_ev');
@@ -22,7 +24,7 @@
     sent[step] = 1;
     try {
       var id = sid(); if (!id) return;
-      var o = { s: step, id: id };
+      var o = { s: step, id: id, lang: LANG };
       if (extra) for (var k in extra) o[k] = extra[k];
       var body = JSON.stringify(o);
       var ok = false;
@@ -33,6 +35,10 @@
   ev.countBucket = function (n) { return n <= 1 ? '1' : n <= 10 ? '2-10' : n <= 100 ? '11-100' : '100+'; };
   ev.sizeBucket = function (b) { return b < 10485760 ? '<10MB' : b < 104857600 ? '10-100MB' : '100MB+'; };
   window.mriEv = ev;
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest && e.target.closest('a.lang-switch');
+    if (a) ev('lang_switch');
+  }, true);
 
   var page = (document.currentScript && document.currentScript.getAttribute('data-page')) || '';
   if (page === 'legal') { ev('legal_view'); return; }
