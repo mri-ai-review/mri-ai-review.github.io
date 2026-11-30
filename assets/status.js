@@ -54,7 +54,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var q = '?j=' + encodeURIComponent(job) + '&t=' + encodeURIComponent(tok);
   var last = null, docWaitStart = 0, timer = null, lastMsg = '';
-  $('jobId').textContent = job || '—'; $('jobId2').textContent = job; $('jobId3').textContent = job;
+  ['jobId', 'jobId3'].forEach(function (i) { var e = $(i); if (e) e.textContent = job || '—'; });
   var PANELS = ['pProgress', 'pDoc', 'pDocWait', 'pReady', 'pPay', 'pFree', 'pFail'];
   function show(id) { PANELS.forEach(function (p) { $(p).classList.toggle('hidden', p !== id); }); }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
