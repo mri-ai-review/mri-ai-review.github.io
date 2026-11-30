@@ -27,6 +27,8 @@
     acc: 'Your doctor\'s report was accepted. A comparison addendum has been added to your PDF and the discount is applied.',
     slow: 'This is taking longer than usual. You can wait, or continue at the regular price.',
     rej_id: 'It looks like the report you uploaded is not from this exam (the name, date or body area do not match). Please upload the report for this exam.',
+    rej_mri: 'The document you uploaded does not look like the report of an MRI exam (for example a CT, X-ray or ultrasound report). Please upload the written report of the MRI exam.',
+    rej_mri_final: 'The document you uploaded does not look like the report of an MRI exam (for example a CT, X-ray or ultrasound report), so no discount applies. Your report is ready at the regular price.',
     rej_id_final: 'The report you uploaded does not appear to belong to this exam (the name, date or body area do not match), so no discount applies. Your report is ready at the regular price.',
     unver: 'Note: we could not verify that the report belongs to this same exam (no name or date we could compare). The addendum says so at the top.',
     a_agree: 'Agreements', a_diff: 'Differences', a_open: 'Open questions for your doctor', a_none: 'None noted.'
@@ -51,6 +53,8 @@
     acc: 'הדו״ח של הרופא התקבל. נוספה לקובץ ה־PDF תוספת השוואה, וההנחה הופעלה.',
     slow: 'זה לוקח יותר זמן מהרגיל. אפשר להמתין, או להמשיך במחיר הרגיל.',
     rej_id: 'נראה שהדו״ח שהעליתם אינו שייך לאותה בדיקה (שם/תאריך/אזור גוף לא תואמים). אנא העלו את הדו״ח של הבדיקה הזו.',
+    rej_mri: 'המסמך שהעליתם אינו נראה כדו״ח של בדיקת MRI (למשל CT, רנטגן או אולטרסאונד). אנא העלו את הדו״ח הכתוב של בדיקת ה־MRI.',
+    rej_mri_final: 'המסמך שהעליתם אינו נראה כדו״ח של בדיקת MRI (למשל CT, רנטגן או אולטרסאונד), ולכן ההנחה לא חלה. הדו״ח שלכם מוכן במחיר הרגיל.',
     rej_id_final: 'נראה שהדו״ח שהעליתם אינו שייך לאותה בדיקה (שם/תאריך/אזור גוף לא תואמים), ולכן ההנחה לא חלה. הדו״ח שלכם מוכן במחיר הרגיל.',
     unver: 'שימו לב: לא ניתן היה לוודא שהדו״ח שייך לאותה בדיקה (לא נמצא שם או תאריך להשוואה). הדבר מצוין גם בראש התוספת.',
     a_agree: 'נקודות הסכמה', a_diff: 'הבדלים', a_open: 'שאלות פתוחות לרופא', a_none: 'לא צוינו.'
@@ -95,7 +99,7 @@
     var note = $('docNote');
     note.className = 'docnote hidden';
     if (s.doc === 'done') { note.textContent = T.acc + (s.doc_identity === 'unverified' ? ' ' + T.unver : ''); note.className = 'docnote ok'; ev('doc_accepted'); }
-    else if (s.doc === 'rejected') { note.textContent = s.doc_reason === 'identity_mismatch' ? T.rej_id_final : T.rej; note.className = 'docnote'; ev('doc_rejected'); }
+    else if (s.doc === 'rejected') { note.textContent = s.doc_reason === 'identity_mismatch' ? T.rej_id_final : s.doc_reason === 'not_mri_report' ? T.rej_mri_final : T.rej; note.className = 'docnote'; ev('doc_rejected'); }
     else if (s.doc === 'error') { note.textContent = T.err; note.className = 'docnote'; }
     fillPay($('payRows'), s, true);
     $('payBtn').textContent = '';
@@ -137,9 +141,9 @@
           if ($('pDoc').classList.contains('hidden') && !docBusy) { show('pDoc'); ev('doc_offer_view'); }
           return;
         }
-        if (s.doc === 'rejected' && s.doc_reason === 'identity_mismatch' && s.doc_retry) {
-          // wrong report for this exam: offer one more upload (or skip); no identifiers are shown
-          if ($('pDoc').classList.contains('hidden') && !docBusy) { show('pDoc'); docMsg(T.rej_id, true); $('docFile').value = ''; ev('doc_rejected'); }
+        if (s.doc === 'rejected' && (s.doc_reason === 'identity_mismatch' || s.doc_reason === 'not_mri_report') && s.doc_retry) {
+          // wrong report for this exam, or not a report of an MRI exam: offer one more upload (or skip); no identifiers shown
+          if ($('pDoc').classList.contains('hidden') && !docBusy) { show('pDoc'); docMsg(s.doc_reason === 'not_mri_report' ? T.rej_mri : T.rej_id, true); $('docFile').value = ''; ev('doc_rejected'); }
           return;
         }
         if (s.doc === 'queued' || s.doc === 'processing') {
