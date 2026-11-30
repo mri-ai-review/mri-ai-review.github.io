@@ -26,6 +26,9 @@
     err: 'We couldn\'t check the file this time, so no discount applies. Your report is ready at the regular price.',
     acc: 'Your doctor\'s report was accepted. A comparison addendum has been added to your PDF and the discount is applied.',
     slow: 'This is taking longer than usual. You can wait, or continue at the regular price.',
+    rej_id: 'It looks like the report you uploaded is not from this exam (the name, date or body area do not match). Please upload the report for this exam.',
+    rej_id_final: 'The report you uploaded does not appear to belong to this exam (the name, date or body area do not match), so no discount applies. Your report is ready at the regular price.',
+    unver: 'Note: we could not verify that the report belongs to this same exam (no name or date we could compare). The addendum says so at the top.',
     a_agree: 'Agreements', a_diff: 'Differences', a_open: 'Open questions for your doctor', a_none: 'None noted.'
   } : {
     steps: ['הקבצים התקבלו', 'חילוץ ובדיקת הקבצים', 'הכנת תמונות והסרת פרטים מזהים', 'ניתוח ראשוני של כל תמונה (GPT)', 'ניתוח מעמיק והצלבה (Claude)', 'הפקת הדוח'],
@@ -47,6 +50,9 @@
     err: 'לא הצלחנו לבדוק את הקובץ הפעם, ולכן ההנחה לא חלה. הדו״ח שלכם מוכן במחיר הרגיל.',
     acc: 'הדו״ח של הרופא התקבל. נוספה לקובץ ה־PDF תוספת השוואה, וההנחה הופעלה.',
     slow: 'זה לוקח יותר זמן מהרגיל. אפשר להמתין, או להמשיך במחיר הרגיל.',
+    rej_id: 'נראה שהדו״ח שהעליתם אינו שייך לאותה בדיקה (שם/תאריך/אזור גוף לא תואמים). אנא העלו את הדו״ח של הבדיקה הזו.',
+    rej_id_final: 'נראה שהדו״ח שהעליתם אינו שייך לאותה בדיקה (שם/תאריך/אזור גוף לא תואמים), ולכן ההנחה לא חלה. הדו״ח שלכם מוכן במחיר הרגיל.',
+    unver: 'שימו לב: לא ניתן היה לוודא שהדו״ח שייך לאותה בדיקה (לא נמצא שם או תאריך להשוואה). הדבר מצוין גם בראש התוספת.',
     a_agree: 'נקודות הסכמה', a_diff: 'הבדלים', a_open: 'שאלות פתוחות לרופא', a_none: 'לא צוינו.'
   };
   var h = new URLSearchParams(location.hash.slice(1));
@@ -88,8 +94,8 @@
   function showReady(s) {
     var note = $('docNote');
     note.className = 'docnote hidden';
-    if (s.doc === 'done') { note.textContent = T.acc; note.className = 'docnote ok'; ev('doc_accepted'); }
-    else if (s.doc === 'rejected') { note.textContent = T.rej; note.className = 'docnote'; ev('doc_rejected'); }
+    if (s.doc === 'done') { note.textContent = T.acc + (s.doc_identity === 'unverified' ? ' ' + T.unver : ''); note.className = 'docnote ok'; ev('doc_accepted'); }
+    else if (s.doc === 'rejected') { note.textContent = s.doc_reason === 'identity_mismatch' ? T.rej_id_final : T.rej; note.className = 'docnote'; ev('doc_rejected'); }
     else if (s.doc === 'error') { note.textContent = T.err; note.className = 'docnote'; }
     fillPay($('payRows'), s, true);
     $('payBtn').textContent = '';
@@ -129,6 +135,11 @@
         if (s.revealed) return reveal(s);
         if (s.doc === 'none' || s.doc === 'uploading') {
           if ($('pDoc').classList.contains('hidden') && !docBusy) { show('pDoc'); ev('doc_offer_view'); }
+          return;
+        }
+        if (s.doc === 'rejected' && s.doc_reason === 'identity_mismatch' && s.doc_retry) {
+          // wrong report for this exam: offer one more upload (or skip); no identifiers are shown
+          if ($('pDoc').classList.contains('hidden') && !docBusy) { show('pDoc'); docMsg(T.rej_id, true); $('docFile').value = ''; ev('doc_rejected'); }
           return;
         }
         if (s.doc === 'queued' || s.doc === 'processing') {
