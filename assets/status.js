@@ -188,7 +188,9 @@
         off = res.resync !== undefined ? res.resync : end;
         docMsg(T.d_up(Math.floor(off * 100 / f.size)));
       }
-      var fr = await fetch(API + '/api/doc_finalize' + q, { method: 'POST' });
+      var learn = $('learnOpt') && $('learnOpt').checked;
+      if (learn) ev('learn_optin');
+      var fr = await fetch(API + '/api/doc_finalize' + q + (learn ? '&learn=1' : ''), { method: 'POST' });
       if (!fr.ok) throw new Error('finalize');
       ev('doc_upload_done');
       docWaitStart = Date.now();

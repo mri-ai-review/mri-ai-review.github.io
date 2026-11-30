@@ -26,10 +26,11 @@
       <form id="docForm" class="form docform" novalidate>
         <label for="docFile">הדו״ח הכתוב (PDF/JPG/PNG, עד 25MB)</label>
         <input id="docFile" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png">
+        <label class="check optin"><input type="checkbox" id="learnOpt" value="1"><span><b>רשות, לא נדרש לקבלת ההנחה:</b> אני מסכים/ה שתיעוד ללא פרטים מזהים של ההשוואה בין בחינת ה־AI לבין הדו״ח הזה (רק אזור הגוף ורשימה קצרה של נקודות הסכמה והבדלים, בלי שם, פרטי קשר, תמונות, שמות קבצים או תגיות סריקה) יישמר גם אחרי 30 הימים וייבחן לשיפור התהליך שלנו. פרטים ב<a href="privacy.html#learning" target="_blank" rel="noopener">מדיניות הפרטיות</a>.</span></label>
         <div class="docbtns"><button type="submit" id="docBtn">העלאה וקבלת ההנחה</button><button type="button" class="btn light" id="skipBtn">דילוג, המשך במחיר מלא</button></div>
         <p id="docMsg" role="status" aria-live="polite" class="small" style="margin:0"></p>
       </form>
-      <p class="small" style="color:#4b6270">ההעלאה מכוסה בהסכמה שנתתם בתחילת התהליך ובאותם כללים: הקובץ מועבר לבדיקה ולהשוואה אצל Anthropic (ארה״ב), נמחק מיד אחרי ההשוואה ולא משמש לשום דבר אחר; התוספת שנוצרת היא חלק מהדו״ח ונמחקת יחד איתו אחרי 30 יום. אם הקובץ לא נראה כמו דו״ח רפואי כתוב, ההנחה לא תחול.</p>
+      <p class="small" style="color:#4b6270">ההעלאה מכוסה בהסכמה שנתתם בתחילת התהליך ובאותם כללים: הקובץ נסרק לאיתור וירוסים, מועבר לבדיקה ולהשוואה אצל Anthropic ו־OpenAI (ארה״ב) ונמחק מיד אחרי ההשוואה; התוספת שנוצרת היא חלק מהדו״ח ונמחקת יחד איתו אחרי 30 יום. אם הקובץ לא נראה כמו דו״ח רפואי כתוב, ההנחה לא תחול.</p>
     </section>
 
     <section class="panel hidden" id="pDocWait" aria-labelledby="tDocWait">

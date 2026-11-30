@@ -26,10 +26,11 @@
       <form id="docForm" class="form docform" novalidate>
         <label for="docFile">Written report (PDF/JPG/PNG, up to 25 MB)</label>
         <input id="docFile" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png">
+        <label class="check optin"><input type="checkbox" id="learnOpt" value="1"><span><b>Optional, not required for the discount:</b> I agree that a de-identified record of how the AI review compared with this report (only the body region and a short list of agreements and differences, with no name, contact details, images, file names or scan tags) may be kept beyond the 30 days and reviewed to improve our process. See the <a href="privacy.html#learning" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>
         <div class="docbtns"><button type="submit" id="docBtn">Upload and get $10 off</button><button type="button" class="btn light" id="skipBtn">Skip, continue at full price</button></div>
         <p id="docMsg" role="status" aria-live="polite" class="small" style="margin:0"></p>
       </form>
-      <p class="small" style="color:#4b6270">This upload is covered by the consent you gave at the start and follows the same rules: the file is sent to Anthropic (US) to be checked and compared, deleted right after the comparison and not used for anything else. The comparison page becomes part of your report and is deleted with it after 30 days. If the file doesn't look like a written clinical report, no discount applies.</p>
+      <p class="small" style="color:#4b6270">This upload is covered by the consent you gave at the start and follows the same rules: the file is scanned for viruses, sent to Anthropic and OpenAI (US) to be checked and compared, and deleted right after the comparison. The comparison page becomes part of your report and is deleted with it after 30 days. If the file doesn't look like a written clinical report, no discount applies.</p>
     </section>
 
     <section class="panel hidden" id="pDocWait" aria-labelledby="tDocWait">
