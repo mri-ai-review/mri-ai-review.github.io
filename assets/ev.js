@@ -8,6 +8,24 @@
     upload_progress_50: 1, upload_done: 1, status_view: 1, report_ready_view: 1, pay_view: 1, reveal_view: 1, legal_view: 1,
     doc_offer_view: 1, doc_skip: 1, doc_upload_started: 1, doc_upload_done: 1, doc_accepted: 1, doc_rejected: 1 };
   var LANG = (document.documentElement.lang || 'he').slice(0, 2) === 'en' ? 'en' : 'he';
+  /* Ad measurement (first-party, no Google tag): if the visitor arrived from a Google ad, the URL carries a click id
+     (gclid / gbraid / wbraid). It is kept in sessionStorage for this tab only and sent ONLY with the steps below, so we
+     can tell Google "a click led to step X" (offline click-conversion import). Never with files, reports or contact data. */
+  var GC_STEPS = { form_view: 1, upload_started: 1, upload_done: 1, pay_view: 1, download_click: 1 };
+  var GC_RE = /^[A-Za-z0-9_-]{1,200}$/;
+  function clickId() {
+    try {
+      var q = new URLSearchParams(location.search), keys = ['gclid', 'gbraid', 'wbraid'];
+      for (var i = 0; i < keys.length; i++) {
+        var v = q.get(keys[i]);
+        if (v && GC_RE.test(v)) { sessionStorage.setItem('mri_gc', keys[i] + ':' + v); break; }
+      }
+      var s = sessionStorage.getItem('mri_gc'), j = s ? s.indexOf(':') : -1;
+      if (j > 0 && keys.indexOf(s.slice(0, j)) >= 0 && GC_RE.test(s.slice(j + 1))) return [s.slice(0, j), s.slice(j + 1)];
+    } catch (e) {}
+    return null;
+  }
+  var GC = off ? null : clickId();
   function sid() {
     try {
       var s = sessionStorage.getItem('mri_ev');
@@ -25,6 +43,7 @@
     try {
       var id = sid(); if (!id) return;
       var o = { s: step, id: id, lang: LANG };
+      if (GC && GC_STEPS[step]) o[GC[0]] = GC[1];
       if (extra) for (var k in extra) o[k] = extra[k];
       var body = JSON.stringify(o);
       var ok = false;
