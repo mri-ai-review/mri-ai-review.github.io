@@ -183,3 +183,20 @@ del.was{color:#7a8c96;font-weight:400}
 
 .optin{margin:4px 0 10px;font-size:13px!important;color:#33495a;background:#f3f8fb;border:1px solid #d5e4ec;border-radius:10px;padding:10px 12px}
 .optin span{overflow-wrap:anywhere}
+
+/* ad-measurement consent bar (only for visitors arriving with an ad click id; equal-weight choices) */
+.adconsent{position:fixed;left:0;right:0;bottom:0;z-index:35;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 16px;padding:10px 4%;background:rgba(11,35,64,.97);border-top:1px solid var(--line);box-shadow:0 -6px 24px #0006;color:var(--text);font-size:14px;line-height:1.45}
+.adconsent p{margin:0;flex:1 1 420px;max-width:760px}
+.adconsent a{color:var(--cyan);white-space:nowrap}
+.adconsent-btns{display:flex;gap:10px;flex:0 0 auto}
+.adconsent button{min-width:108px;min-height:40px;border:1.5px solid #2a8aa5;border-radius:10px;background:var(--panel2);color:var(--text);font:inherit;font-weight:700;font-size:15px;padding:7px 16px;cursor:pointer}
+.adconsent button:hover{background:#13405f}
+html.has-adconsent footer{padding-bottom:170px}
+@media(max-width:760px){
+  .adconsent{font-size:13px;padding:9px 4%;gap:8px}
+  .adconsent.above-mcta{bottom:74px;border-bottom:1px solid var(--line)}
+  .adconsent p{flex-basis:100%}
+  .adconsent-btns{width:100%}
+  .adconsent button{flex:1 1 0;min-width:0}
+  html.has-adconsent footer{padding-bottom:250px}
+}
