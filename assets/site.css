@@ -194,7 +194,7 @@ del.was{color:#7a8c96;font-weight:400}
 html.has-adconsent footer{padding-bottom:170px}
 @media(max-width:760px){
   .adconsent{font-size:13px;padding:9px 4%;gap:8px}
-  .adconsent.above-mcta{bottom:74px;border-bottom:1px solid var(--line)}
+  .adconsent.above-mcta{bottom:78px;border-bottom:1px solid var(--line)}
   .adconsent p{flex-basis:100%}
   .adconsent-btns{width:100%}
   .adconsent button{flex:1 1 0;min-width:0}
